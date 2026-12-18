@@ -1,0 +1,22 @@
+ extname | extversion 
+---------+------------
+ vector  | 1.0.0
+(1 row)
+
+                              Table "public.document_embeddings"
+    Column    |           Type           | Collation | Nullable |           Default            
+--------------+--------------------------+-----------+----------+------------------------------
+ embedding_id | bigint                   |           | not null | generated always as identity
+ chunk_id     | bigint                   |           | not null | 
+ document_id  | integer                  |           | not null | 
+ model_name   | character varying(100)   |           | not null | 
+ embedding    | vector(384)              |           | not null | 
+ created_at   | timestamp with time zone |           | not null | now()
+Indexes:
+    "document_embeddings_pkey" PRIMARY KEY, btree (embedding_id)
+    "idx_embeddings_hnsw" hnsw (embedding vector_cosine_ops) WITH (m='16', ef_construction='64')
+    "uq_chunk_model" UNIQUE CONSTRAINT, btree (chunk_id, model_name)
+Foreign-key constraints:
+    "document_embeddings_chunk_id_fkey" FOREIGN KEY (chunk_id) REFERENCES document_chunks(chunk_id) ON DELETE CASCADE
+    "document_embeddings_document_id_fkey" FOREIGN KEY (document_id) REFERENCES documents(document_id) ON DELETE CASCADE
+

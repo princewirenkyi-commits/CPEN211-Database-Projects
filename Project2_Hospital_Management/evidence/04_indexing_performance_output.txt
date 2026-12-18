@@ -1,0 +1,258 @@
+Pager usage is off.
+SET
+psql:sql/04_indexing_performance.sql:11: NOTICE:  index "idx_appointments_patient_time" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:12: NOTICE:  index "idx_bills_patient" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:13: NOTICE:  index "idx_bills_outstanding" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:14: NOTICE:  index "idx_patients_name_lower" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:15: NOTICE:  index "idx_payments_paid_at" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:16: NOTICE:  index "idx_bill_items_bill" does not exist, skipping
+DROP INDEX
+psql:sql/04_indexing_performance.sql:17: NOTICE:  index "idx_appointments_doctor" does not exist, skipping
+DROP INDEX
+ANALYZE
+#####################################################################
+#  PART A - BEFORE INDEXING                                         #
+#####################################################################
+---- P1. Patient appointment history (receptionist / doctor opens a patient file) ----
+ count 
+-------
+    22
+(1 row)
+
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4732.19..4732.22 rows=11 width=25) (actual time=10.161..10.163 rows=22 loops=1)
+   Sort Key: scheduled_at DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=2232
+   ->  Seq Scan on appointments  (cost=0.00..4732.00 rows=11 width=25) (actual time=1.413..10.149 rows=22 loops=1)
+         Filter: (patient_id = 1234)
+         Rows Removed by Filter: 199978
+         Buffers: shared hit=2232
+ Planning:
+   Buffers: shared hit=25
+ Planning Time: 0.083 ms
+ Execution Time: 10.175 ms
+(12 rows)
+
+---- P2. Outstanding bills of one patient (cashier) ----
+ count 
+-------
+    16
+(1 row)
+
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Seq Scan on bills  (cost=0.00..4886.27 rows=2 width=21) (actual time=9.648..15.195 rows=2 loops=1)
+   Filter: ((balance > '0'::numeric) AND (patient_id = 1234))
+   Rows Removed by Filter: 156616
+   Buffers: shared hit=2537
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.059 ms
+ Execution Time: 15.200 ms
+(8 rows)
+
+---- P3. Patient search by name (receptionist search box, case-insensitive) ----
+ count 
+-------
+    16
+(1 row)
+
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on patients  (cost=0.00..839.00 rows=1 width=38) (actual time=0.929..4.529 rows=16 loops=1)
+   Filter: ((lower((last_name)::text) = 'mensah'::text) AND (lower((first_name)::text) = 'ama'::text))
+   Rows Removed by Filter: 19984
+   Buffers: shared hit=439
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.049 ms
+ Execution Time: 4.534 ms
+(8 rows)
+
+---- P4. Revenue for one month (monthly report) ----
+ count 
+-------
+  6102
+(1 row)
+
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3810.23..3810.24 rows=1 width=40) (actual time=10.336..10.336 rows=1 loops=1)
+   Buffers: shared hit=1622
+   ->  Seq Scan on payments  (cost=0.00..3780.50 rows=5945 width=5) (actual time=0.004..9.903 rows=6102 loops=1)
+         Filter: ((paid_at >= '2026-11-01 00:00:00'::timestamp without time zone) AND (paid_at < '2026-12-01 00:00:00'::timestamp without time zone))
+         Rows Removed by Filter: 137798
+         Buffers: shared hit=1622
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.044 ms
+ Execution Time: 10.345 ms
+(10 rows)
+
+---- P5. Print the line items of one bill (invoice screen) ----
+ count 
+-------
+     3
+(1 row)
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Seq Scan on bill_items  (cost=0.00..9225.29 rows=3 width=48) (actual time=6.740..23.576 rows=3 loops=1)
+   Filter: (bill_id = 98765)
+   Rows Removed by Filter: 391540
+   Buffers: shared hit=1523 read=2808
+ Planning:
+   Buffers: shared hit=17
+ Planning Time: 0.095 ms
+ Execution Time: 23.589 ms
+(8 rows)
+
+#####################################################################
+#  PART B - CREATE INDEXES                                          #
+#####################################################################
+Timing is on.
+CREATE INDEX
+Time: 100.288 ms
+CREATE INDEX
+Time: 70.635 ms
+CREATE INDEX
+Time: 44.505 ms
+CREATE INDEX
+Time: 21.083 ms
+CREATE INDEX
+Time: 49.113 ms
+CREATE INDEX
+Time: 51.092 ms
+CREATE INDEX
+Time: 135.147 ms
+Timing is off.
+ANALYZE
+-- Index sizes
+          index_name           |  table_name  |  size   
+-------------------------------+--------------+---------
+ idx_appointments_doctor       | appointments | 1376 kB
+ idx_appointments_patient_time | appointments | 6184 kB
+ idx_bill_items_bill           | bill_items   | 6896 kB
+ idx_bills_outstanding         | bills        | 560 kB
+ idx_bills_patient             | bills        | 1544 kB
+ idx_patients_name_lower       | patients     | 192 kB
+ idx_payments_paid_at          | payments     | 992 kB
+(7 rows)
+
+#####################################################################
+#  PART C - AFTER INDEXING (same queries)                           #
+#####################################################################
+---- P1 (after) ----
+ count 
+-------
+    22
+(1 row)
+
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=46.52..46.54 rows=11 width=25) (actual time=0.032..0.033 rows=22 loops=1)
+   Sort Key: scheduled_at DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=25
+   ->  Bitmap Heap Scan on appointments  (cost=4.51..46.33 rows=11 width=25) (actual time=0.006..0.014 rows=22 loops=1)
+         Recheck Cond: (patient_id = 1234)
+         Heap Blocks: exact=22
+         Buffers: shared hit=25
+         ->  Bitmap Index Scan on idx_appointments_patient_time  (cost=0.00..4.50 rows=11 width=0) (actual time=0.003..0.003 rows=22 loops=1)
+               Index Cond: (patient_id = 1234)
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=14
+ Planning Time: 0.044 ms
+ Execution Time: 0.043 ms
+(15 rows)
+
+---- P2 (after) ----
+ count 
+-------
+    16
+(1 row)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on bills  (cost=4.30..12.16 rows=2 width=21) (actual time=0.016..0.017 rows=2 loops=1)
+   Recheck Cond: ((patient_id = 1234) AND (balance > '0'::numeric))
+   Heap Blocks: exact=2
+   Buffers: shared hit=2 read=2
+   ->  Bitmap Index Scan on idx_bills_outstanding  (cost=0.00..4.30 rows=2 width=0) (actual time=0.014..0.015 rows=2 loops=1)
+         Index Cond: (patient_id = 1234)
+         Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=21
+ Planning Time: 0.057 ms
+ Execution Time: 0.022 ms
+(11 rows)
+
+---- P3 (after) ----
+ count 
+-------
+    16
+(1 row)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on patients  (cost=4.44..56.42 rows=15 width=38) (actual time=0.007..0.013 rows=16 loops=1)
+   Recheck Cond: ((lower((last_name)::text) = 'mensah'::text) AND (lower((first_name)::text) = 'ama'::text))
+   Heap Blocks: exact=16
+   Buffers: shared hit=18
+   ->  Bitmap Index Scan on idx_patients_name_lower  (cost=0.00..4.44 rows=15 width=0) (actual time=0.005..0.005 rows=16 loops=1)
+         Index Cond: ((lower((last_name)::text) = 'mensah'::text) AND (lower((first_name)::text) = 'ama'::text))
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.034 ms
+ Execution Time: 0.018 ms
+(11 rows)
+
+---- P4 (after) ----
+ count 
+-------
+  6102
+(1 row)
+
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1824.53..1824.54 rows=1 width=40) (actual time=2.116..2.116 rows=1 loops=1)
+   Buffers: shared hit=1599
+   ->  Bitmap Heap Scan on payments  (cost=84.69..1795.07 rows=5892 width=5) (actual time=0.411..1.572 rows=6102 loops=1)
+         Recheck Cond: ((paid_at >= '2026-11-01 00:00:00'::timestamp without time zone) AND (paid_at < '2026-12-01 00:00:00'::timestamp without time zone))
+         Heap Blocks: exact=1592
+         Buffers: shared hit=1599
+         ->  Bitmap Index Scan on idx_payments_paid_at  (cost=0.00..83.22 rows=5892 width=0) (actual time=0.266..0.266 rows=6102 loops=1)
+               Index Cond: ((paid_at >= '2026-11-01 00:00:00'::timestamp without time zone) AND (paid_at < '2026-12-01 00:00:00'::timestamp without time zone))
+               Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.029 ms
+ Execution Time: 2.124 ms
+(13 rows)
+
+---- P5 (after) ----
+ count 
+-------
+     3
+(1 row)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_bill_items_bill on bill_items  (cost=0.42..15.90 rows=3 width=48) (actual time=0.002..0.003 rows=3 loops=1)
+   Index Cond: (bill_id = 98765)
+   Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=19
+ Planning Time: 0.025 ms
+ Execution Time: 0.007 ms
+(7 rows)
+

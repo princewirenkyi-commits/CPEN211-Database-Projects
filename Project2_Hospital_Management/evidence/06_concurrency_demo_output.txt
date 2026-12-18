@@ -1,0 +1,64 @@
+==================================================================
+ SCENARIO A - NO LOCKING (what goes wrong)
+ Each cashier reads amount_paid, waits 2 s (slow network), then
+ writes back 'old value + 500'. Both read 0 before either writes.
+==================================================================
+Fresh bill 156619: total GH₵2000, nothing paid
+NOTICE:  23:24:18.38 Cashier-1 read amount_paid = 0.00
+NOTICE:  23:24:18.38 Cashier-2 read amount_paid = 0.00
+NOTICE:  23:24:20.39 Cashier-1 wrote amount_paid = 500.00
+NOTICE:  23:24:20.39 Cashier-2 wrote amount_paid = 500.00
+Result:
+ bill_id | total_amount | amount_paid | balance |     status     | payment_rows | sum_of_payments 
+---------+--------------+-------------+---------+----------------+--------------+-----------------
+  156619 |      2000.00 |      500.00 | 1500.00 | Partially Paid |            2 |         1000.00
+(1 row)
+
+>> Two GH₵500 payments were recorded (GH₵1000), but amount_paid says GH₵500.
+>> One update was LOST - the patient would be asked to pay again.
+>> (bill 156619 repaired so the database stays consistent)
+
+==================================================================
+ SCENARIO B - ROW LOCK with SELECT ... FOR UPDATE (the fix)
+ Same timing, but each cashier locks the bill row first.
+==================================================================
+Fresh bill 156620: total GH₵2000, nothing paid
+NOTICE:  23:24:20.55 Cashier-1 asks for the lock
+NOTICE:  23:24:20.55 Cashier-1 got the lock, read amount_paid = 0.00
+NOTICE:  23:24:20.87 Cashier-2 asks for the lock
+NOTICE:  23:24:22.55 Cashier-1 wrote amount_paid = 500.00 and will COMMIT
+NOTICE:  23:24:22.55 Cashier-2 got the lock, read amount_paid = 500.00
+NOTICE:  23:24:24.56 Cashier-2 wrote amount_paid = 1000.00 and will COMMIT
+Result:
+ bill_id | total_amount | amount_paid | balance |     status     | payment_rows | sum_of_payments 
+---------+--------------+-------------+---------+----------------+--------------+-----------------
+  156620 |      2000.00 |     1000.00 | 1000.00 | Partially Paid |            2 |         1000.00
+(1 row)
+
+>> Cashier-2 WAITED until Cashier-1 committed, then read the new value (500).
+>> amount_paid = GH₵1000 = sum of payments. No lost update.
+
+==================================================================
+ SCENARIO C - both cashiers submit the SAME payment reference at once
+ using the application's process_payment() routine
+==================================================================
+Fresh bill 156621: total GH₵2000, nothing paid
+  cashier  | out_amount_paid | out_balance |   out_status   
+-----------+-----------------+-------------+----------------
+ Cashier-1 |          500.00 |     1500.00 | Partially Paid
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ERROR:  duplicate key value violates unique constraint "payments_payment_reference_key"
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+Result:
+ bill_id | total_amount | amount_paid | balance |     status     | payment_rows | sum_of_payments 
+---------+--------------+-------------+---------+----------------+--------------+-----------------
+  156621 |      2000.00 |      500.00 | 1500.00 | Partially Paid |            1 |          500.00
+(1 row)
+
+>> Only ONE payment was accepted; the duplicate was rejected.

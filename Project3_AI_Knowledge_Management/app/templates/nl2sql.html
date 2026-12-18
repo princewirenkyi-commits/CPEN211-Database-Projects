@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Ask the Data{% endblock %}
+{% block content %}
+<h1>Ask the data (natural language → SQL)</h1>
+<p class="muted">The AI writes a SQL query. The query is checked, then run by a <b>read-only</b> database user that can only read four approved views, with a 3-second time limit and at most 100 rows.</p>
+<form class="ask" method="post" action="/nl2sql">
+  <input name="question" list="examples" placeholder="e.g. How many documents have been uploaded by the Computer Engineering Department?" required
+         value="{{ result.question if result else '' }}">
+  <datalist id="examples">{% for e in examples %}<option value="{{ e }}">{% endfor %}</datalist>
+  <button class="primary">Ask</button>
+</form>
+<p class="small">Try: {% for e in examples %}<a class="chip" href="#" onclick="document.querySelector('[name=question]').value=this.textContent;return false">{{ e }}</a>{% endfor %}</p>
+{% if result %}
+<section class="card">
+  <h2>Generated SQL</h2>
+  <pre>{{ result.generated_sql or '—' }}</pre>
+  {% if result.executed_sql and result.executed_sql != result.generated_sql %}<p class="muted small">Executed with an enforced row limit:</p><pre>{{ result.executed_sql }}</pre>{% endif %}
+  {% if result.error %}<div class="flash {{ 'danger' if result.blocked else '' }}">{{ result.error }}</div>{% endif %}
+  {% if result.rows %}
+  <h2>Result <small class="muted">{{ result.rows|length }} row(s) · {{ result.ms_total }} ms</small></h2>
+  <table>
+    <tr>{% for k in result.rows[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr>
+    {% for r in result.rows %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

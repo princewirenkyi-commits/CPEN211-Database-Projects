@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Register a new patient</h1>
+<form class="card" method="post">
+  <div class="grid">
+    <div><label>First name *</label><input name="first_name" required></div>
+    <div><label>Last name *</label><input name="last_name" required></div>
+    <div><label>Gender *</label><select name="gender" required><option value="F">Female</option><option value="M">Male</option></select></div>
+    <div><label>Date of birth *</label><input name="date_of_birth" type="date" required></div>
+    <div><label>Phone *</label><input name="phone" required inputmode="tel"></div>
+    <div><label>Email</label><input name="email" type="email"></div>
+    <div><label>Address</label><input name="address"></div>
+    <div><label>NHIS number</label><input name="nhis_number"></div>
+    <div><label>Blood group</label><select name="blood_group"><option value="">Unknown</option>
+      {% for bg in ['O+','O-','A+','A-','B+','B-','AB+','AB-'] %}<option>{{ bg }}</option>{% endfor %}</select></div>
+    <div><label>Emergency contact name</label><input name="emergency_contact_name"></div>
+    <div><label>Emergency contact phone</label><input name="emergency_contact_phone" inputmode="tel"></div>
+  </div>
+  <p class="muted">The database refuses a duplicate registration (same name, date of birth and phone).</p>
+  <button>Register patient</button>
+</form>
+{% endblock %}

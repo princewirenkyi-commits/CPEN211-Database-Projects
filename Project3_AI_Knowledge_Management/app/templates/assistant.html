@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<h1>AI Assistant</h1>
+<p class="muted">Answers come only from approved university documents. Every answer lists its sources.</p>
+<div class="grid2 wide-left">
+<div>
+  <form class="ask" method="post" action="/assistant">
+    <input name="question" placeholder="e.g. Can I register for a course if I have not completed its prerequisite?" required autofocus
+           value="{{ result.question if result else '' }}">
+    <button class="primary">Ask</button>
+  </form>
+  {% if result %}
+  <section class="card answer {{ 'insufficient' if result.insufficient }}">
+    <h2>Answer</h2>
+    <div class="answer-text">{{ result.answer }}</div>
+    <p class="muted small">Model: {{ result.model }} · {{ result.ms_total }} ms
+      {% if result.ms_retrieval is defined %}(retrieval {{ result.ms_retrieval }} ms, generation {{ result.ms_generation }} ms){% endif %}</p>
+  </section>
+  <section class="card">
+    <h2>Sources used</h2>
+    {% for s in result.sources %}
+    <article class="hit">
+      <header><span class="rank">[S{{ s.rank }}]</span>
+        <a href="/documents/{{ s.document_id }}?chunk={{ s.chunk_id }}#chunk-{{ s.chunk_id }}">{{ s.title }}</a>
+        <span class="score">{{ '%.3f'|format(s.similarity) }}</span></header>
+      <p>{{ s.chunk_text[:350] }}…</p>
+    </article>
+    {% else %}<p class="muted">No passage was relevant enough (cosine similarity below the threshold), so the model was not asked to guess.</p>{% endfor %}
+  </section>
+  {% endif %}
+</div>
+<aside class="card">
+  <h2>Previous questions</h2>
+  <ul class="history">
+    {% for h in history %}
+    <li><a href="/assistant?id={{ h.query_id }}">{{ h.question_text }}</a>
+      <small class="muted">{{ h.asked_at.strftime('%d %b %H:%M') }} · {{ h.response_time_ms }} ms{{ ' · no answer' if h.is_insufficient }}</small></li>
+    {% else %}<li class="muted">None yet.</li>{% endfor %}
+  </ul>
+</aside>
+</div>
+{% endblock %}

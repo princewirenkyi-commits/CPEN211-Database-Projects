@@ -1,0 +1,9 @@
+{
+  "name": "Accra Care Hospital",
+  "short_name": "AccraCare",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f6e6e",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h1>Document management</h1>
+<div class="grid2 wide-left">
+<section class="card">
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="Filter by title">
+    <select name="category"><option value="">All categories</option>
+      {% for c in categories %}<option {{ 'selected' if c.category_name == category }}>{{ c.category_name }}</option>{% endfor %}</select>
+    <select name="department"><option value="">All departments</option>
+      {% for d in departments %}<option {{ 'selected' if d.department_name == department }}>{{ d.department_name }}</option>{% endfor %}</select>
+    <button>Filter</button>
+  </form>
+  <table>
+    <tr><th>#</th><th>Title</th><th>Category</th><th>Department</th><th class="num">Chunks</th><th>Type</th></tr>
+    {% for d in docs %}
+    <tr>
+      <td>{{ d.document_id }}</td>
+      <td><a href="/documents/{{ d.document_id }}">{{ d.title }}</a>{% if d.course_code %} <span class="tag">{{ d.course_code }}</span>{% endif %}</td>
+      <td>{{ d.category_name }}</td><td>{{ d.department_name }}</td>
+      <td class="num">{{ d.chunks }}</td><td><span class="tag">{{ d.file_type|upper }}</span></td>
+    </tr>
+    {% else %}<tr><td colspan="6" class="muted">No documents match.</td></tr>{% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h2>Upload a document</h2>
+  <p class="muted">PDF, TXT or MD. The file is split into chunks, embedded and stored straight away.</p>
+  <form method="post" action="/documents/upload" enctype="multipart/form-data" class="stack">
+    <label>File <input type="file" name="file" accept=".pdf,.txt,.md" required></label>
+    <label>Title <input name="title" required maxlength="200"></label>
+    <label>Category <select name="category">{% for c in categories %}<option>{{ c.category_name }}</option>{% endfor %}</select></label>
+    <label>Department <select name="department">{% for d in departments %}<option>{{ d.department_name }}</option>{% endfor %}</select></label>
+    <label>Course (optional) <select name="course"><option value="">—</option>{% for c in courses %}<option value="{{ c.course_code }}">{{ c.course_code }} {{ c.course_title }}</option>{% endfor %}</select></label>
+    <button class="primary">Upload &amp; embed</button>
+  </form>
+</section>
+</div>
+{% endblock %}

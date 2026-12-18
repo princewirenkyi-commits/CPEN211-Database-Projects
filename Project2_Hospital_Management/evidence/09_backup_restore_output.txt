@@ -1,0 +1,29 @@
+Server major version 15; using pg_dump (PostgreSQL) 15.20 (Homebrew)
+== 1. Full backup (pg_dump -Fc) ==
+
+real	0m2.753s
+user	0m2.581s
+sys	0m0.084s
+-rw-r--r--@ 1 oyes  staff    14M Dec 17 23:25 backups/hospital_db_20261217_232554.dump
+== 2. Schema-only backup (plain SQL) ==
+-rw-r--r--@ 1 oyes  staff    37K Dec 17 23:25 backups/hospital_db_schema_20261217_232554.sql
+== 3. Restore into hospital_db_restored ==
+hospital_db_restored already exists - restoring with --clean (replaces its objects)
+
+real	0m5.619s
+user	0m0.258s
+sys	0m0.194s
+== 4. Verify: row counts in original vs restored ==
+table               original     restored match
+appointments          200000       200000 YES
+bills                 156621       156621 YES
+consultations         156617       156617 YES
+patients               20000        20000 YES
+payments              143908       143908 YES
+== Checksum of payments (sum of amounts) ==
+original: 51690396.50
+restored: 51690396.50
+== Security (roles/grants/RLS) restored too? ==
+RLS on appointments: true
+receptionist can read consultations: false
+Done. Backup file: backups/hospital_db_20261217_232554.dump

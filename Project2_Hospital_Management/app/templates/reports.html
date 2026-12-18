@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Reports</h1>
+<h2>Monthly revenue (last 12 months)</h2>
+<div class="tablewrap"><table>
+  <tr><th>Month</th><th class="num">Revenue (GH₵)</th><th class="num">Running total (GH₵)</th></tr>
+  {% for m in monthly %}<tr><td>{{ m.month }}</td><td class="num">{{ '{:,.2f}'.format(m.revenue) }}</td><td class="num">{{ '{:,.2f}'.format(m.running_total) }}</td></tr>{% endfor %}
+</table></div>
+<h2>Revenue by department</h2>
+<div class="tablewrap"><table>
+  <tr><th>Department</th><th class="num">Billed</th><th class="num">Collected</th><th class="num">Outstanding</th></tr>
+  {% for d in dept %}<tr><td>{{ d.department_name }}</td><td class="num">{{ '{:,.2f}'.format(d.billed) }}</td>
+    <td class="num">{{ '{:,.2f}'.format(d.collected) }}</td><td class="num">{{ '{:,.2f}'.format(d.outstanding) }}</td></tr>{% endfor %}
+</table></div>
+<h2>Top doctors by consultations</h2>
+<div class="tablewrap"><table>
+  <tr><th>Rank</th><th>Doctor</th><th class="hide-sm">Specialization</th><th class="num">Consultations</th></tr>
+  {% for d in docs %}<tr><td>{{ d.rank }}</td><td>{{ d.doctor }}</td><td class="hide-sm">{{ d.specialization }}</td><td class="num">{{ '{:,}'.format(d.consultations) }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

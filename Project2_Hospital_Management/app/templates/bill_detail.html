@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Bill #{{ b.bill_id }} — <a href="{{ url_for('patient_detail', pid=b.patient_id) }}">{{ b.patient }}</a> <span class="muted" style="font-size:15px">{{ b.hospital_number }}</span></h1>
+<div class="stats">
+  <div class="stat"><div class="v">{{ '%.2f'|format(b.total_amount) }}</div><div class="k">Total (GH₵)</div></div>
+  <div class="stat"><div class="v">{{ '%.2f'|format(b.amount_paid) }}</div><div class="k">Paid (GH₵)</div></div>
+  <div class="stat"><div class="v">{{ '%.2f'|format(b.balance) }}</div><div class="k">Balance (GH₵)</div></div>
+  <div class="stat"><div class="v"><span class="pill {{ b.status.split()[0] }}">{{ b.status }}</span></div><div class="k">Status · {{ b.bill_date }}</div></div>
+</div>
+<h2>Items</h2>
+<div class="tablewrap"><table>
+  <tr><th>Type</th><th>Description</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line total</th></tr>
+  {% for i in items %}<tr><td>{{ i.item_type }}</td><td>{{ i.description }}</td><td class="num">{{ i.quantity }}</td>
+    <td class="num">{{ '%.2f'|format(i.unit_price) }}</td><td class="num">{{ '%.2f'|format(i.line_total) }}</td></tr>{% endfor %}
+</table></div>
+<h2>Payments</h2>
+<div class="tablewrap"><table>
+  <tr><th>When</th><th>Method</th><th>Reference</th><th class="num">Amount</th><th class="hide-sm">Received by</th></tr>
+  {% for p in pays %}<tr><td>{{ p.paid_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ p.payment_method }}</td><td>{{ p.payment_reference }}</td>
+    <td class="num">{{ '%.2f'|format(p.amount) }}</td><td class="hide-sm">{{ p.received_by }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No payments yet.</td></tr>{% endfor %}
+</table></div>
+{% if b.balance > 0 %}
+<h2>Record a payment</h2>
+<form class="card row" method="post">
+  <div><label>Amount (GH₵)</label><input name="amount" type="number" step="0.01" min="0.01" max="{{ b.balance }}" value="{{ '%.2f'|format([500, b.balance]|min) }}" required></div>
+  <div><label>Method</label><select name="method">{% for m in ['Cash','Mobile Money','Card','NHIS','Bank Transfer'] %}<option>{{ m }}</option>{% endfor %}</select></div>
+  <div><label>Payment reference (receipt / MoMo ID)</label><input name="reference" value="{{ ref }}" required></div>
+  <div style="flex:0 0 auto"><button>Record payment</button></div>
+</form>
+<p class="muted">Uses the <code>process_payment()</code> transaction: it locks the bill, records the payment and updates the balance together. A reference that was already used is refused.</p>
+{% endif %}
+{% endblock %}

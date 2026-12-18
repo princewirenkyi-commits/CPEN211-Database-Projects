@@ -1,0 +1,43 @@
+COURSE OUTLINE: CPEN 211 DATABASE SYSTEM DESIGN (3 credits)
+Department of Computer Engineering - Level 200, First Semester
+(Sample document prepared for the CPEN 211 database project. Not an official University publication.)
+
+1. Course description
+This course introduces the design and implementation of database systems. Topics include data models, the entity-relationship model, the relational model and relational algebra, SQL, normalization, transactions and concurrency control, indexing and query processing, database security, and an introduction to NoSQL and vector databases.
+
+2. Prerequisite
+CPEN 201 Introduction to Computer Engineering (or an equivalent programming course approved by the Head of Department).
+
+3. Learning outcomes
+By the end of the course students should be able to:
+- model the data requirements of an organisation using an entity-relationship diagram;
+- convert an ER model into tables and normalise them to third normal form;
+- write SQL queries using joins, grouping, subqueries, common table expressions and window functions;
+- explain ACID properties and implement transactions;
+- design indexes and interpret query execution plans;
+- apply role-based security and backup procedures in PostgreSQL.
+
+4. Weekly schedule
+Week 1: Introduction to databases and DBMS
+Week 2: Entity-relationship modelling
+Week 3: Relational model and keys
+Week 4: SQL data definition and constraints
+Week 5: SQL queries, joins and aggregation
+Week 6: Subqueries, views, CTEs and window functions
+Week 7: Mid-semester examination
+Week 8: Functional dependencies and normalization (1NF, 2NF, 3NF, BCNF)
+Week 9: Stored functions, procedures and triggers
+Week 10: Transactions, ACID and concurrency control
+Week 11: Indexing and query optimisation
+Week 12: Database security, backup and recovery
+Week 13: Vector databases, embeddings and AI applications
+Week 14: Project presentations and revision
+
+5. Assessment
+Projects (three): 30 percent; Mid-semester examination: 10 percent; End-of-semester examination: 60 percent.
+
+6. Recommended texts
+Elmasri and Navathe, Fundamentals of Database Systems; Silberschatz, Korth and Sudarshan, Database System Concepts; PostgreSQL official documentation.
+
+7. Policy on late submission
+Projects submitted late lose 10 percent of the marks for each day, up to three days, after which they are not accepted.

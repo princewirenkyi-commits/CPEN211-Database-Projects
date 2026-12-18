@@ -1,0 +1,26 @@
+LIBRARY AND ICT SERVICES GUIDE
+Balme Library and University Computing Systems
+(Sample document prepared for the CPEN 211 database project. Not an official University publication.)
+
+1. Library membership
+Every registered student is automatically a member of the library. The student identity card serves as the library card.
+
+2. Borrowing
+2.1 Undergraduate students may borrow up to four books at a time for two weeks. Books may be renewed once online if no other reader has reserved them.
+2.2 Overdue books attract a fine for each day they are late. Unpaid fines are treated as University debts and must be cleared before graduation clearance.
+2.3 Reference books, theses and journals may only be used inside the library.
+
+3. Opening hours
+During the semester the main library is open from 8:00 am to 11:00 pm on weekdays and from 9:00 am to 6:00 pm on Saturdays. During examinations, a 24-hour reading room is available.
+
+4. Electronic resources
+Students can access e-books and research databases (such as IEEE Xplore, ScienceDirect and JSTOR) from anywhere using their university login through the library website.
+
+5. Wi-Fi and email
+The campus Wi-Fi network is available in lecture halls, libraries and halls of residence. Students log in with their student ID and portal password. Each student receives a University email account and cloud storage.
+
+6. ICT Help Desk
+The ICT Help Desk on the ground floor of the library helps with portal passwords, Wi-Fi access, email accounts and software installation. It is open from 8:00 am to 5:00 pm on weekdays.
+
+7. Acceptable use
+Users must not share passwords, download pirated software or attempt to gain unauthorised access to systems. Violations may lead to suspension of ICT access and disciplinary action.

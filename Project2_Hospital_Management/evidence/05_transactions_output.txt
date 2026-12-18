@@ -1,0 +1,151 @@
+Pager usage is off.
+CREATE FUNCTION
+Demo bill id = 156618
+DELETE 0
+UPDATE 1
+
+==================================================================
+ 1. BEGIN ... COMMIT  - patient pays GH₵500 (all steps succeed)
+==================================================================
+ bill_id | total_amount | amount_paid | balance | status 
+---------+--------------+-------------+---------+--------
+  156618 |      1200.00 |        0.00 | 1200.00 | Unpaid
+(1 row)
+
+BEGIN
+INSERT 0 1
+UPDATE 1
+-- inside the transaction (not yet visible to other users):
+ bill_id | total_amount | amount_paid | balance |     status     
+---------+--------------+-------------+---------+----------------
+  156618 |      1200.00 |      500.00 |  700.00 | Partially Paid
+(1 row)
+
+COMMIT
+-- after COMMIT (permanent - Durability):
+ bill_id | total_amount | amount_paid | balance |     status     
+---------+--------------+-------------+---------+----------------
+  156618 |      1200.00 |      500.00 |  700.00 | Partially Paid
+(1 row)
+
+ payment_id | amount | payment_method | payment_reference 
+------------+--------+----------------+-------------------
+     156618 | 500.00 | Mobile Money   | MOMO-2026-000501
+(1 row)
+
+
+==================================================================
+ 2. BEGIN ... ROLLBACK - cashier cancels a payment before saving
+==================================================================
+BEGIN
+INSERT 0 1
+UPDATE 1
+-- inside the transaction:
+ bill_id | amount_paid | balance 
+---------+-------------+---------
+  156618 |      700.00 |  500.00
+(1 row)
+
+ROLLBACK
+-- after ROLLBACK: the GH₵200 payment and the balance change are BOTH undone:
+ bill_id | amount_paid | balance |     status     
+---------+-------------+---------+----------------
+  156618 |      500.00 |  700.00 | Partially Paid
+(1 row)
+
+ payments_with_ref_cash_777 
+----------------------------
+                          0
+(1 row)
+
+
+==================================================================
+ 3. ATOMICITY - one step fails, so NOTHING is saved
+    (payment row inserted, then the balance update breaks a CHECK rule)
+==================================================================
+BEGIN
+INSERT 0 1
+psql:sql/05_transactions.sql:121: ERROR:  new row for relation "bills" violates check constraint "chk_not_overpaid"
+DETAIL:  Failing row contains (156618, 1, null, 2026-12-10, 1200.00, 5500.00, -4300.00, Paid).
+psql:sql/05_transactions.sql:123: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+-- after the failure: the payment row was NOT kept (all-or-nothing):
+ payments_with_ref_card_9999 
+-----------------------------
+                           0
+(1 row)
+
+ bill_id | amount_paid | balance |     status     
+---------+-------------+---------+----------------
+  156618 |      500.00 |  700.00 | Partially Paid
+(1 row)
+
+
+==================================================================
+ 4. PREVENT DUPLICATE PAYMENT PROCESSING
+    The phone network sends the same MoMo confirmation twice.
+==================================================================
+BEGIN
+ out_payment_id | out_total | out_amount_paid | out_balance |   out_status   
+----------------+-----------+-----------------+-------------+----------------
+         156621 |   1200.00 |          800.00 |      400.00 | Partially Paid
+(1 row)
+
+COMMIT
+-- the SAME reference arrives again (EXPECTED ERROR):
+BEGIN
+psql:sql/05_transactions.sql:139: ERROR:  Duplicate payment refused: reference MOMO-2026-000888 was already processed
+CONTEXT:  PL/pgSQL function process_payment(integer,numeric,character varying,character varying) line 8 at RAISE
+ROLLBACK
+-- even a direct INSERT is stopped by the UNIQUE constraint (EXPECTED ERROR):
+psql:sql/05_transactions.sql:143: ERROR:  duplicate key value violates unique constraint "payments_payment_reference_key"
+DETAIL:  Key (payment_reference)=(MOMO-2026-000888) already exists.
+-- balance was reduced only once:
+ bill_id | total_amount | amount_paid | balance |     status     
+---------+--------------+-------------+---------+----------------
+  156618 |      1200.00 |      800.00 |  400.00 | Partially Paid
+(1 row)
+
+
+==================================================================
+ 5. CONSISTENCY - business rules always hold
+==================================================================
+-- paying more than the balance through the routine (EXPECTED ERROR):
+psql:sql/05_transactions.sql:152: ERROR:  Payment of GH₵1000.00 exceeds outstanding balance of GH₵400.00 on bill 156618
+CONTEXT:  PL/pgSQL function process_payment(integer,numeric,character varying,character varying) line 23 at RAISE
+-- check: for EVERY bill, amount_paid equals the sum of its payments
+ bills_where_amount_paid_disagrees_with_payments 
+-------------------------------------------------
+                                               0
+(1 row)
+
+
+==================================================================
+ 6. SAVEPOINT - keep part of a transaction, undo the rest
+==================================================================
+BEGIN
+ out_payment_id | out_total | out_amount_paid | out_balance |   out_status   
+----------------+-----------+-----------------+-------------+----------------
+         156623 |   1200.00 |          900.00 |      300.00 | Partially Paid
+(1 row)
+
+SAVEPOINT
+ out_payment_id | out_total | out_amount_paid | out_balance |   out_status   
+----------------+-----------+-----------------+-------------+----------------
+         156624 |   1200.00 |          950.00 |      250.00 | Partially Paid
+(1 row)
+
+ROLLBACK
+COMMIT
+ payment_reference | amount 
+-------------------+--------
+ MOMO-2026-000501  | 500.00
+ MOMO-2026-000888  | 300.00
+ CASH-2026-001100  | 100.00
+(3 rows)
+
+ bill_id | total_amount | amount_paid | balance |     status     
+---------+--------------+-------------+---------+----------------
+  156618 |      1200.00 |      900.00 |  300.00 | Partially Paid
+(1 row)
+

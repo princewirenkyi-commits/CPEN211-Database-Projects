@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block content %}
+<p><a href="/documents">← All documents</a></p>
+<h1>{{ doc.title }}</h1>
+<p class="meta">
+  <span class="tag">{{ doc.category_name }}</span> <span class="tag">{{ doc.department_name }}</span>
+  {% if doc.course_code %}<span class="tag">{{ doc.course_code }}</span>{% endif %}
+  · {{ doc.file_name }} · {{ doc.page_count }} page(s) · {{ chunks|length }} chunks · uploaded {{ doc.uploaded_at.strftime('%d %b %Y %H:%M') }}
+  · <a href="/documents/{{ doc.document_id }}/file">Download original</a>
+</p>
+{% for c in chunks %}
+<article class="chunk {{ 'hl' if c.chunk_id == highlight }}" id="chunk-{{ c.chunk_id }}">
+  <header>Chunk {{ c.chunk_index }} · page {{ c.page_number }} · {{ c.word_count }} words · id {{ c.chunk_id }}</header>
+  <p>{{ c.chunk_text }}</p>
+</article>
+{% endfor %}
+{% endblock %}

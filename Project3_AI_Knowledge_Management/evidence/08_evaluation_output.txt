@@ -1,0 +1,17 @@
+[OK ] sem#1 kw#1  8680.8 ms  What are the requirements for graduating from the university?
+[BAD] sem#1 kw#1  1487.9 ms  Can I register for a course if I have not completed its prerequisite?
+[OK ] sem#1 kw#1  1315.3 ms  What happens if I fail a compulsory course?
+[OK ] sem#1 kw#1  1226.1 ms  What CGPA do I need for a first class degree?
+[OK ] sem#1 kw#1  4562.7 ms  How is my GPA calculated?
+[OK ] sem#1 kw#1  4473.4 ms  What is the minimum and maximum number of credits I can take in a semester?
+[OK ] sem#1 kw#1  3566.7 ms  What should I do if I miss an exam because I am sick?
+[OK ] sem#1 kw#2  3863.9 ms  Can I take a break from my studies for a year?
+[OK ] sem#1 kw#1   797.8 ms  How many books can an undergraduate borrow from the library?
+[BAD] sem#2 kw#1  1001.3 ms  What is the prerequisite for CPEN 211?
+[OK ] sem#1 kw#1  3280.1 ms  Where can I get free counselling on campus?
+[OK ] sem#1 kw#1   808.9 ms  How much less water did the smart irrigation system use?
+[OK ] sem#1 kw#1  1892.7 ms  I forgot my portal password, what do I do?
+[OK ] sem#None kw#None    17.1 ms  Who won the 2022 FIFA World Cup?
+[OK ] sem#None kw#None    17.0 ms  What is the bus fare from Accra to Kumasi?
+
+Wrote /Users/oyes/Desktop/L200 1ST SEM/PROJECT_OUTCOMES/Project3_AI_Knowledge_Management/evaluation/results.md

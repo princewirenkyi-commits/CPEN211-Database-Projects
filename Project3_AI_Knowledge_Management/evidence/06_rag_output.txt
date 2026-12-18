@@ -1,0 +1,61 @@
+==================================================================================================== 
+QUESTION: Can I register for a course if I have not completed its prerequisite?
+MODEL: llama3.2:3b | retrieval 8210.1 ms | generation 1577.7 ms | insufficient=False
+
+ANSWER:
+  According to [S1] 2.2, a student may not register for a course unless the student has passed all of
+  its prerequisites. The online registration system blocks registration for a course whose
+  prerequisite has not been passed.
+
+SOURCES:
+  [S1] Course Registration, Prerequisites and Credit Limits (chunk 1, similarity 0.731)  <- cited
+  [S2] Course Registration, Prerequisites and Credit Limits (chunk 0, similarity 0.618)
+  [S3] FAQ: Registration, Fees and the Student Portal (chunk 1, similarity 0.541)
+  [S4] Course Registration, Prerequisites and Credit Limits (chunk 3, similarity 0.482)
+  [S5] Course Registration, Prerequisites and Credit Limits (chunk 2, similarity 0.478)
+
+==================================================================================================== 
+QUESTION: What are the requirements for graduating from the university?
+MODEL: llama3.2:3b | retrieval 62.4 ms | generation 8799.2 ms | insufficient=False
+
+ANSWER:
+  To graduate from the university, a student must satisfy the following conditions:
+
+  * Obtain a
+  minimum of 120 credits for a three-year programme or 144 credits for a four-year programme (S1)
+  *
+  Pass all core (compulsory) courses prescribed for the programme (S1)
+  * Pass all University Required
+  Courses (UGRC), including Academic Writing, Critical Thinking and Practical Reasoning, Numeracy
+  Skills, Introduction to African Studies and Science and Technology in our Lives (S1)
+  * Complete the
+  required number of elective credits approved by the department (S1)
+  * Obtain a final cumulative
+  grade point average (FGPA) of at least 1.50 (S1)
+  * Complete and pass the final-year project or long
+  essay where the programme requires one (S1)
+  * Complete the approved industrial attachment where the
+  programme requires one (S1)
+  * Clear all fees and University debts, including library fines (S1)
+  Additionally, a student must complete a four-year programme within six academic years and a three-
+  year programme within five academic years, excluding any approved deferment (S3). The class of
+  degree is determined by the FGPA, with First Class being a FGPA of 3.60-4.00, Second Class (Upper
+  Division) being a FGPA of 3.00-3.59, and so on (S3).
+
+SOURCES:
+  [S1] Conditions for the Award of a Degree and Classification (chunk 1, similarity 0.566)  <- cited
+  [S2] Conditions for the Award of a Degree and Classification (chunk 0, similarity 0.552)
+  [S3] Conditions for the Award of a Degree and Classification (chunk 2, similarity 0.490)  <- cited
+  [S4] Conditions for the Award of a Degree and Classification (chunk 3, similarity 0.450)
+  [S5] Regulations Governing Reassessment and Progression (chunk 3, similarity 0.441)
+
+==================================================================================================== 
+QUESTION: What is the vice-chancellor's salary?
+MODEL: retrieval-threshold | retrieval 52.4 ms | generation 0.0 ms | insufficient=True
+
+ANSWER:
+  I could not find enough information in the approved university documents to answer this question.
+
+SOURCES:
+  (none above the 0.3 threshold; best was 0.189: Conditions for the Award of a Degree and Classification)
+

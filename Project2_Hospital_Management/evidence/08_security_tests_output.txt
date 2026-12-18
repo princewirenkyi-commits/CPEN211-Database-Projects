@@ -1,0 +1,110 @@
+Pager usage is off.
+#################### RECEPTIONIST (reception_ama) ####################
+SET
+ current_user  
+---------------
+ reception_ama
+(1 row)
+
+-- can search patients (ALLOWED)
+ hospital_number | first_name | last_name |   phone    
+-----------------+------------+-----------+------------
+ HSP0000010      | Linda      | Tetteh    | 0551000370
+(1 row)
+
+-- can register a patient and book an appointment (ALLOWED, rolled back to keep data clean)
+BEGIN
+ patient_id | hospital_number 
+------------+-----------------
+      20002 | HSP9999999
+(1 row)
+
+INSERT 0 1
+ appointment_id |  status   
+----------------+-----------
+         200002 | Scheduled
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+-- can see all appointments (ALLOWED)
+ appointments_visible 
+----------------------
+               200000
+(1 row)
+
+-- read clinical consultations (EXPECTED ERROR)
+psql:sql/07_security_tests.sql:25: ERROR:  permission denied for table consultations
+-- read payments (EXPECTED ERROR)
+psql:sql/07_security_tests.sql:27: ERROR:  permission denied for table payments
+-- delete a patient (EXPECTED ERROR - permission was revoked)
+psql:sql/07_security_tests.sql:29: ERROR:  permission denied for table patients
+-- see doctors fees (EXPECTED ERROR - column not granted)
+psql:sql/07_security_tests.sql:31: ERROR:  permission denied for table doctors
+RESET
+#################### DOCTOR (dr_asante = Dr Kwame Asante, DOC-001) ####################
+SET
+ current_user | current_doctor_id 
+--------------+-------------------
+ dr_asante    |                 1
+(1 row)
+
+-- appointments visible: ONLY his own (row-level security)
+ my_appointments | distinct_doctors_seen 
+-----------------+-----------------------
+            8394 |                     1
+(1 row)
+
+-- consultations visible: ONLY his own
+ my_consultations 
+------------------
+             6588
+(1 row)
+
+-- clinical record of one of his patients (ALLOWED)
+  consultation_date  |    patient     |             diagnosis             | blood_pressure 
+---------------------+----------------+-----------------------------------+----------------
+ 2026-12-16 14:05:00 | Mercy Ansah    | Upper respiratory tract infection | 113/70
+ 2026-12-16 13:35:00 | Yaa Appiah     | Uncomplicated malaria             | 159/80
+ 2026-12-16 12:50:00 | Daniel Agyeman | Dental caries                     | 114/74
+(3 rows)
+
+-- read Ghana Card numbers (EXPECTED ERROR - column not granted)
+psql:sql/07_security_tests.sql:46: ERROR:  permission denied for table patients
+-- read bills (EXPECTED ERROR)
+psql:sql/07_security_tests.sql:48: ERROR:  permission denied for table bills
+-- change an appointment time (EXPECTED ERROR - only status may be updated)
+psql:sql/07_security_tests.sql:50: ERROR:  permission denied for table appointments
+RESET
+#################### DOCTOR (dr_owusu = Dr Abena Owusu, Paediatrics) ####################
+SET
+ my_appointments | doctor_id 
+-----------------+-----------
+            8337 |         4
+(1 row)
+
+-- try to open one of Dr Asante's consultations: row is invisible (0 rows, no leak)
+ rows_returned 
+---------------
+             0
+(1 row)
+
+RESET
+#################### ADMINISTRATOR (admin_kofi) ####################
+SET
+ all_appointments 
+------------------
+           200000
+(1 row)
+
+ all_consultations 
+-------------------
+            156617
+(1 row)
+
+ all_payments_ghs 
+------------------
+      51690396.50
+(1 row)
+
+RESET

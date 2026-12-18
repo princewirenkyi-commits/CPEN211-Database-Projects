@@ -1,0 +1,71 @@
+                                                                          Table "public.registrations"
+      Column       |         Type          | Collation | Nullable |                        Default                         | Storage  | Compression | Stats target | Description 
+-------------------+-----------------------+-----------+----------+--------------------------------------------------------+----------+-------------+--------------+-------------
+ registration_id   | integer               |           | not null | nextval('registrations_registration_id_seq'::regclass) | plain    |             |              | 
+ student_id        | integer               |           | not null |                                                        | plain    |             |              | 
+ course_id         | integer               |           | not null |                                                        | plain    |             |              | 
+ semester_id       | integer               |           | not null |                                                        | plain    |             |              | 
+ registration_date | date                  |           | not null | CURRENT_DATE                                           | plain    |             |              | 
+ status            | character varying(10) |           | not null | 'Registered'::character varying                        | extended |             |              | 
+Indexes:
+    "registrations_pkey" PRIMARY KEY, btree (registration_id)
+    "idx_registrations_course" btree (course_id)
+    "idx_registrations_student" btree (student_id)
+    "uq_registration" UNIQUE CONSTRAINT, btree (student_id, course_id, semester_id)
+Check constraints:
+    "registrations_status_check" CHECK (status::text = ANY (ARRAY['Registered'::character varying, 'Dropped'::character varying]::text[]))
+Foreign-key constraints:
+    "registrations_course_id_fkey" FOREIGN KEY (course_id) REFERENCES courses(course_id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "registrations_semester_id_fkey" FOREIGN KEY (semester_id) REFERENCES semesters(semester_id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "registrations_student_id_fkey" FOREIGN KEY (student_id) REFERENCES students(student_id) ON UPDATE CASCADE ON DELETE CASCADE
+Referenced by:
+    TABLE "results" CONSTRAINT "results_registration_id_fkey" FOREIGN KEY (registration_id) REFERENCES registrations(registration_id) ON UPDATE CASCADE ON DELETE CASCADE
+Triggers:
+    prevent_duplicate_registration BEFORE INSERT OR UPDATE OF student_id, course_id, semester_id ON registrations FOR EACH ROW EXECUTE FUNCTION trg_prevent_duplicate_registration()
+Access method: heap
+
+                                             Table "public.results"
+     Column      |     Type     | Collation | Nullable |                         Default                         
+-----------------+--------------+-----------+----------+---------------------------------------------------------
+ result_id       | integer      |           | not null | nextval('results_result_id_seq'::regclass)
+ registration_id | integer      |           | not null | 
+ class_score     | numeric(5,2) |           | not null | 
+ exam_score      | numeric(5,2) |           | not null | 
+ total_score     | numeric(5,2) |           |          | generated always as ((class_score + exam_score)) stored
+ date_recorded   | date         |           | not null | CURRENT_DATE
+Indexes:
+    "results_pkey" PRIMARY KEY, btree (result_id)
+    "results_registration_id_key" UNIQUE CONSTRAINT, btree (registration_id)
+Check constraints:
+    "results_class_score_check" CHECK (class_score >= 0::numeric AND class_score <= 40::numeric)
+    "results_exam_score_check" CHECK (exam_score >= 0::numeric AND exam_score <= 60::numeric)
+Foreign-key constraints:
+    "results_registration_id_fkey" FOREIGN KEY (registration_id) REFERENCES registrations(registration_id) ON UPDATE CASCADE ON DELETE CASCADE
+
+               List of tables
+ Schema |        Name        | Type  | Owner 
+--------+--------------------+-------+-------
+ public | course_allocations | table | oyes
+ public | courses            | table | oyes
+ public | departments        | table | oyes
+ public | grade_scale        | table | oyes
+ public | lecturers          | table | oyes
+ public | programmes         | table | oyes
+ public | registrations      | table | oyes
+ public | results            | table | oyes
+ public | semesters          | table | oyes
+ public | students           | table | oyes
+(10 rows)
+
+                   List of views
+ Schema |            Name            | Type | Owner 
+--------+----------------------------+------+-------
+ public | v_student_academic_records | view | oyes
+(1 row)
+
+                                                                                                               List of functions
+ Schema |        Name         |                                                                                 Result data type                                                                                 | Argument data types  | Type 
+--------+---------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+------
+ public | get_student_courses | TABLE(academic_year character varying, semester_number smallint, course_code character varying, course_title character varying, credit_hours smallint, status character varying) | p_student_id integer | func
+(1 row)
+

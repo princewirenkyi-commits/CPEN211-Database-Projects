@@ -1,0 +1,63 @@
+Timing is on.
+BEGIN
+Time: 0.062 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.221 ms
+INSERT 0 8
+Time: 0.666 ms
+INSERT 0 24
+Time: 1.232 ms
+INSERT 0 20
+Time: 0.457 ms
+INSERT 0 20000
+Time: 571.659 ms
+INSERT 0 200000
+Time: 2587.263 ms (00:02.587)
+INSERT 0 156617
+Time: 1527.617 ms (00:01.528)
+INSERT 0 156617
+Time: 1546.152 ms (00:01.546)
+INSERT 0 78308
+Time: 928.583 ms
+INSERT 0 156617
+Time: 2958.625 ms (00:02.959)
+INSERT 0 156617
+Time: 1480.485 ms (00:01.480)
+INSERT 0 234925
+Time: 1851.440 ms (00:01.851)
+INSERT 0 143900
+Time: 1762.507 ms (00:01.763)
+ setval 
+--------
+ 156617
+(1 row)
+
+Time: 0.596 ms
+UPDATE 143900
+Time: 3079.568 ms (00:03.080)
+INSERT 0 1
+Time: 0.655 ms
+COMMIT
+Time: 0.260 ms
+ANALYZE
+Time: 1141.741 ms (00:01.142)
+==== Row counts ====
+  table_name   | count  
+---------------+--------
+ departments   |      8
+ medications   |     20
+ doctors       |     24
+ patients      |  20000
+ payments      | 143900
+ bills         | 156618
+ appointments  | 200000
+ bill_items    | 391543
+ consultations | 156617
+ prescriptions | 234925
+(10 rows)
+
+Time: 52.989 ms

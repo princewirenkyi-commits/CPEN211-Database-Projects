@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% macro results(r, label, scorename) %}
+<section class="card">
+  <h2>{{ label }} <small class="muted">{{ r.results|length }} result(s) · {{ r.ms_total }} ms</small></h2>
+  {% for row in r.results %}
+  <article class="hit">
+    <header>
+      <span class="rank">{{ loop.index }}</span>
+      <a href="/documents/{{ row.document_id }}?chunk={{ row.chunk_id }}#chunk-{{ row.chunk_id }}">{{ row.title }}</a>
+      <span class="score" title="{{ scorename }}">{{ '%.3f'|format(row.similarity) }}</span>
+    </header>
+    <p>{{ row.chunk_text[:420] }}{{ '…' if row.chunk_text|length > 420 }}</p>
+    <footer class="muted">{{ row.category_name }} · {{ row.department_name }} · chunk {{ row.chunk_index }}{% if row.distance is not none %} · cosine distance {{ '%.3f'|format(row.distance) }}{% endif %}</footer>
+  </article>
+  {% else %}<p class="muted">No passages found. Keyword search needs the exact words to appear.</p>{% endfor %}
+</section>
+{% endmacro %}
+{% block content %}
+<h1>Search the knowledge base</h1>
+<form class="ask" method="get">
+  <input name="q" value="{{ q }}" placeholder="e.g. What are the requirements for graduating from the university?" autofocus>
+  <select name="mode">
+    <option value="both" {{ 'selected' if mode == 'both' }}>Semantic vs keyword</option>
+    <option value="semantic" {{ 'selected' if mode == 'semantic' }}>Semantic only</option>
+    <option value="keyword" {{ 'selected' if mode == 'keyword' }}>Keyword only</option>
+  </select>
+  <button class="primary">Search</button>
+</form>
+{% if q %}
+<div class="{{ 'grid2' if sem and kw }}">
+  {% if sem %}{{ results(sem, 'Semantic search (pgvector, cosine similarity)', 'cosine similarity: 1 = same meaning') }}{% endif %}
+  {% if kw %}{{ results(kw, 'Keyword search (PostgreSQL full-text)', 'ts_rank_cd keyword score') }}{% endif %}
+</div>
+{% endif %}
+{% endblock %}

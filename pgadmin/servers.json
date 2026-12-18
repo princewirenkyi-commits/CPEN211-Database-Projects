@@ -1,0 +1,40 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "P1 University Registration (PG15)",
+      "Group": "CPEN 211 Projects",
+      "Host": "localhost",
+      "Port": 5432,
+      "MaintenanceDB": "university_db",
+      "Username": "oyes",
+      "DBRestrictionType": "databases",
+      "DBRestriction": "university_db",
+      "SSLMode": "prefer",
+      "Comment": "Project 1: University Course Registration Database"
+    },
+    "2": {
+      "Name": "P2 Hospital Management (PG15)",
+      "Group": "CPEN 211 Projects",
+      "Host": "localhost",
+      "Port": 5432,
+      "MaintenanceDB": "hospital_db",
+      "Username": "oyes",
+      "DBRestrictionType": "databases",
+      "DBRestriction": "hospital_db,hospital_db_restored",
+      "SSLMode": "prefer",
+      "Comment": "Project 2: Hospital Management System (hospital_db_restored = backup/restore test copy)"
+    },
+    "3": {
+      "Name": "P3 AI Knowledge System (PG18 + pgvector)",
+      "Group": "CPEN 211 Projects",
+      "Host": "localhost",
+      "Port": 5433,
+      "MaintenanceDB": "university_ai_db",
+      "Username": "oyes",
+      "DBRestrictionType": "databases",
+      "DBRestriction": "university_ai_db",
+      "SSLMode": "prefer",
+      "Comment": "Project 3: AI-Powered Knowledge Management (PostgreSQL 18 on port 5433, pgvector 1.0.0)"
+    }
+  }
+}

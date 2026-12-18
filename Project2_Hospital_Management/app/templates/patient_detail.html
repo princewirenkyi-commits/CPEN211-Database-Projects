@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ p.first_name }} {{ p.last_name }} <span class="muted" style="font-size:15px">{{ p.hospital_number }}</span></h1>
+<div class="card grid">
+  <div><label>Gender</label>{{ p.gender }}</div>
+  <div><label>Date of birth</label>{{ p.date_of_birth }}</div>
+  <div><label>Blood group</label>{{ p.blood_group or '—' }}</div>
+  <div><label>Phone</label>{{ p.phone }}</div>
+  <div><label>Emergency contact</label>{{ p.emergency_contact_name or '—' }} {{ p.emergency_contact_phone or '' }}</div>
+  {% if p.address is defined %}
+  <div><label>Address</label>{{ p.address or '—' }}</div>
+  <div><label>NHIS</label>{{ p.nhis_number or '—' }}</div>
+  {% else %}
+  <div><label>Address / NHIS</label><span class="muted">Hidden for doctors (not granted)</span></div>
+  {% endif %}
+</div>
+
+{% if doctors %}
+<h2>Book an appointment</h2>
+<form class="card row" method="post" action="{{ url_for('appointment_book') }}">
+  <input type="hidden" name="patient_id" value="{{ p.patient_id }}">
+  <div><label>Doctor</label><select name="doctor_id" required>
+    {% for d in doctors %}<option value="{{ d.doctor_id }}">Dr {{ d.first_name }} {{ d.last_name }} — {{ d.specialization }}</option>{% endfor %}
+  </select></div>
+  <div><label>Date and time</label><input type="datetime-local" name="scheduled_at" step="900" required></div>
+  <div><label>Reason</label><input name="reason"></div>
+  <div style="flex:0 0 auto"><button>Book</button></div>
+</form>
+{% endif %}
+
+<h2>Appointments {% if me.role == 'hospital_doctor' %}<span class="muted" style="font-size:13px;font-weight:400">(only yours are visible — row-level security)</span>{% endif %}</h2>
+<div class="tablewrap"><table>
+  <tr><th>Date</th><th>Doctor</th><th class="hide-sm">Reason</th><th>Status</th><th></th></tr>
+  {% for a in appts %}
+  <tr><td>{{ a.scheduled_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ a.doctor }}</td><td class="hide-sm">{{ a.reason or '' }}</td>
+      <td><span class="pill {{ a.status }}">{{ a.status }}</span></td>
+      <td>{% if a.status == 'Scheduled' and me.role == 'hospital_doctor' %}<a class="btn small" href="{{ url_for('consult', aid=a.appointment_id) }}">Consult</a>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No appointments.</td></tr>{% endfor %}
+</table></div>
+
+{% if me.role in ('hospital_doctor', 'hospital_admin') %}
+<h2>Clinical record</h2>
+<div class="tablewrap"><table>
+  <tr><th>Date</th><th>Diagnosis</th><th class="hide-sm">BP</th><th class="hide-sm">Temp °C</th><th>Medication</th></tr>
+  {% for c in consults %}
+  <tr><td>{{ c.consultation_date.strftime('%d %b %Y') }}</td><td>{{ c.diagnosis }}</td><td class="hide-sm">{{ c.blood_pressure or '' }}</td>
+      <td class="hide-sm">{{ c.temperature_c or '' }}</td><td>{{ c.meds or '' }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No consultations visible.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+{% if me.role == 'hospital_admin' %}
+<h2>Bills</h2>
+<div class="tablewrap"><table>
+  <tr><th>Bill</th><th>Date</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr>
+  {% for b in bills %}
+  <tr><td><a href="{{ url_for('bill_detail', bid=b.bill_id) }}">#{{ b.bill_id }}</a></td><td>{{ b.bill_date }}</td>
+      <td class="num">{{ '%.2f'|format(b.total_amount) }}</td><td class="num">{{ '%.2f'|format(b.amount_paid) }}</td>
+      <td class="num">{{ '%.2f'|format(b.balance) }}</td><td><span class="pill {{ b.status.split()[0] }}">{{ b.status }}</span></td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No bills.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

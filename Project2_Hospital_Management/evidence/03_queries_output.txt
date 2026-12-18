@@ -1,0 +1,274 @@
+==== Q1. Appointment history of a patient (HSP0000001) ====
+ appointment_id |    scheduled_at     |      doctor      |     department_name      |           reason           |  status   |             diagnosis             
+----------------+---------------------+------------------+--------------------------+----------------------------+-----------+-----------------------------------
+          32866 | 2026-12-24 10:30:00 | Efua Quaye       | Paediatrics              | Skin rash                  | Scheduled | 
+          90230 | 2026-12-22 14:30:00 | Afua Gyamfi      | Surgery                  | Fever and headache         | Scheduled | 
+          47194 | 2026-11-23 15:00:00 | Mawuli Bonsu     | Dental                   | Antenatal visit            | Completed | Normal pregnancy
+          14332 | 2026-11-02 10:45:00 | Ebo Lamptey      | Cardiology               | High blood pressure review | Completed | Essential hypertension
+         113018 | 2026-06-27 15:00:00 | Efua Quaye       | Paediatrics              | Follow-up visit            | Completed | Uncomplicated malaria
+          26112 | 2026-05-14 08:15:00 | Nana Agyeman     | Obstetrics & Gynaecology | Child immunisation review  | Completed | Gastritis
+          15945 | 2026-04-15 12:30:00 | Fiifi Acheampong | Eye Clinic               | High blood pressure review | Completed | Upper respiratory tract infection
+         141957 | 2025-12-09 12:30:00 | Selorm Dogbe     | Surgery                  | Antenatal visit            | Completed | Healthy - no abnormality detected
+         141058 | 2025-10-10 09:30:00 | Fiifi Acheampong | Eye Clinic               | Joint pain                 | Completed | Healthy - no abnormality detected
+          26241 | 2025-09-30 08:00:00 | Afua Gyamfi      | Surgery                  | Blurred vision             | No-Show   | 
+         184260 | 2025-09-07 12:30:00 | Nana Agyeman     | Obstetrics & Gynaecology | Cough and catarrh          | Completed | Typhoid fever
+          45496 | 2025-06-19 10:45:00 | Fiifi Acheampong | Eye Clinic               | Abdominal pain             | Cancelled | 
+          31229 | 2025-04-18 14:30:00 | Adwoa Nyarko     | Internal Medicine        | Cough and catarrh          | Completed | Type 2 diabetes mellitus
+          74044 | 2025-03-31 08:15:00 | Dzifa Ansah      | Dental                   | Joint pain                 | Completed | Osteoarthritis
+          91444 | 2025-02-19 11:00:00 | Afua Gyamfi      | Surgery                  | Malaria symptoms           | Cancelled | 
+(15 rows)
+
+==== Q2. All appointments assigned to a doctor (DOC-001) for the week 14-20 Dec 2026 ====
+    scheduled_at     | hospital_number |     patient      |           reason           |  status   
+---------------------+-----------------+------------------+----------------------------+-----------
+ 2026-12-14 08:45:00 | HSP0007390      | Dzifa Agyeman    | Diabetes review            | Completed
+ 2026-12-14 11:00:00 | HSP0000724      | Comfort Tetteh   | Toothache                  | Completed
+ 2026-12-14 11:15:00 | HSP0002654      | Akosua Annan     | Joint pain                 | Cancelled
+ 2026-12-14 12:00:00 | HSP0001954      | Afua Darko       | Toothache                  | Completed
+ 2026-12-14 12:15:00 | HSP0013870      | Dzifa Appiah     | Abdominal pain             | Completed
+ 2026-12-14 13:45:00 | HSP0019781      | Mawuli Addo      | Follow-up visit            | Completed
+ 2026-12-14 15:00:00 | HSP0003551      | Kwame Lamptey    | Skin rash                  | Completed
+ 2026-12-14 15:15:00 | HSP0010244      | Naa Owusu        | Chest pain                 | Completed
+ 2026-12-14 15:30:00 | HSP0006081      | Jojo Lamptey     | Routine check-up           | Completed
+ 2026-12-14 15:45:00 | HSP0005332      | Ama Antwi        | Joint pain                 | Completed
+ 2026-12-14 16:00:00 | HSP0001700      | Abena Lamptey    | Child immunisation review  | Completed
+ 2026-12-14 16:15:00 | HSP0000312      | Akua Amoah       | Cough and catarrh          | Completed
+ 2026-12-14 16:45:00 | HSP0006150      | Linda Quartey    | Antenatal visit            | Completed
+ 2026-12-15 08:30:00 | HSP0011168      | Efua Darko       | Toothache                  | Completed
+ 2026-12-15 09:00:00 | HSP0002282      | Maame Mensah     | Malaria symptoms           | Completed
+ 2026-12-15 10:00:00 | HSP0012225      | Ebo Ansah        | Routine check-up           | Completed
+ 2026-12-15 10:30:00 | HSP0003115      | Kojo Tetteh      | Toothache                  | Completed
+ 2026-12-15 11:00:00 | HSP0000159      | Kojo Tetteh      | Follow-up visit            | Cancelled
+ 2026-12-15 11:15:00 | HSP0001812      | Comfort Ansah    | High blood pressure review | Completed
+ 2026-12-15 11:30:00 | HSP0011493      | Mawuli Quartey   | Abdominal pain             | Completed
+ 2026-12-15 12:45:00 | HSP0013821      | Kojo Owusu       | Fever and headache         | No-Show
+ 2026-12-15 13:00:00 | HSP0005501      | Kwesi Kuffour    | Cough and catarrh          | Completed
+ 2026-12-15 13:15:00 | HSP0006141      | Prince Annan     | Blurred vision             | Completed
+ 2026-12-15 13:30:00 | HSP0004577      | Kwabena Antwi    | Routine check-up           | Completed
+ 2026-12-15 13:45:00 | HSP0003431      | Kofi Quartey     | Cough and catarrh          | Completed
+ 2026-12-15 14:15:00 | HSP0009904      | Grace Antwi      | Child immunisation review  | Completed
+ 2026-12-15 15:30:00 | HSP0002553      | Kwabena Agyeman  | Skin rash                  | Completed
+ 2026-12-15 15:45:00 | HSP0003608      | Abena Appiah     | Antenatal visit            | No-Show
+ 2026-12-15 16:15:00 | HSP0019421      | Akwasi Lamptey   | Follow-up visit            | Completed
+ 2026-12-16 08:00:00 | HSP0002602      | Afua Annan       | Chest pain                 | Completed
+ 2026-12-16 08:15:00 | HSP0008881      | Elikem Ofori     | Routine check-up           | Completed
+ 2026-12-16 09:15:00 | HSP0008641      | Kwaku Owusu      | Abdominal pain             | Completed
+ 2026-12-16 10:00:00 | HSP0002631      | Nana Opoku       | Chest pain                 | Completed
+ 2026-12-16 10:30:00 | HSP0019738      | Serwaa Mensah    | Chest pain                 | Completed
+ 2026-12-16 11:15:00 | HSP0008330      | Akosua Tagoe     | Antenatal visit            | Completed
+ 2026-12-16 11:30:00 | HSP0010680      | Dzifa Quaye      | Blurred vision             | Completed
+ 2026-12-16 11:45:00 | HSP0003246      | Adjoa Asante     | Diabetes review            | Completed
+ 2026-12-16 12:30:00 | HSP0008565      | Daniel Agyeman   | Cough and catarrh          | Completed
+ 2026-12-16 13:15:00 | HSP0019294      | Yaa Appiah       | Toothache                  | Completed
+ 2026-12-16 13:45:00 | HSP0014664      | Mercy Ansah      | Skin rash                  | Completed
+ 2026-12-16 15:45:00 | HSP0018034      | Akosua Antwi     | Toothache                  | Cancelled
+ 2026-12-16 16:30:00 | HSP0002760      | Yaa Darko        | Skin rash                  | Cancelled
+ 2026-12-16 16:45:00 | HSP0009505      | Selorm Antwi     | Diabetes review            | No-Show
+ 2026-12-17 10:15:00 | HSP0004923      | Prince Nkansah   | Follow-up visit            | Scheduled
+ 2026-12-17 11:00:00 | HSP0001308      | Gifty Antwi      | Skin rash                  | Scheduled
+ 2026-12-17 12:30:00 | HSP0009165      | Kwaku Ofori      | Blurred vision             | Scheduled
+ 2026-12-17 13:00:00 | HSP0010333      | Fiifi Ansah      | Abdominal pain             | Scheduled
+ 2026-12-17 13:15:00 | HSP0017539      | Mawuli Appiah    | Joint pain                 | Scheduled
+ 2026-12-17 13:45:00 | HSP0013582      | Maame Agyeman    | Follow-up visit            | Scheduled
+ 2026-12-17 14:15:00 | HSP0000597      | Ebo Acheampong   | Routine check-up           | Scheduled
+ 2026-12-17 15:30:00 | HSP0001338      | Esi Agyeman      | Antenatal visit            | Scheduled
+ 2026-12-17 16:45:00 | HSP0001710      | Akosua Tetteh    | Fever and headache         | Scheduled
+ 2026-12-18 12:00:00 | HSP0006419      | Prince Quartey   | Fever and headache         | Scheduled
+ 2026-12-18 12:45:00 | HSP0005227      | Ebo Addo         | Toothache                  | Scheduled
+ 2026-12-18 13:15:00 | HSP0018265      | Elikem Gyamfi    | Child immunisation review  | Scheduled
+ 2026-12-18 13:30:00 | HSP0001660      | Afua Mensah      | Diabetes review            | Scheduled
+ 2026-12-18 13:45:00 | HSP0017707      | Daniel Annan     | Chest pain                 | Scheduled
+ 2026-12-18 14:15:00 | HSP0011266      | Efua Mensah      | Abdominal pain             | Scheduled
+ 2026-12-18 14:45:00 | HSP0001831      | Selorm Nkansah   | Abdominal pain             | Scheduled
+ 2026-12-18 15:45:00 | HSP0013566      | Naa Darko        | Cough and catarrh          | Scheduled
+ 2026-12-18 16:00:00 | HSP0019551      | Samuel Annan     | Malaria symptoms           | Scheduled
+ 2026-12-18 16:15:00 | HSP0003310      | Maame Badu       | Routine check-up           | Scheduled
+ 2026-12-19 09:15:00 | HSP0003863      | Daniel Mensah    | Antenatal visit            | Scheduled
+ 2026-12-19 09:30:00 | HSP0000787      | Elikem Dogbe     | Joint pain                 | Scheduled
+ 2026-12-19 09:45:00 | HSP0017128      | Priscilla Quaye  | Blurred vision             | Scheduled
+ 2026-12-19 10:00:00 | HSP0012895      | Nana Darko       | High blood pressure review | Scheduled
+ 2026-12-19 10:30:00 | HSP0005889      | Fiifi Badu       | Malaria symptoms           | Scheduled
+ 2026-12-19 12:00:00 | HSP0009436      | Afua Badu        | Toothache                  | Scheduled
+ 2026-12-19 12:45:00 | HSP0001240      | Comfort Agyeman  | Routine check-up           | Scheduled
+ 2026-12-19 13:15:00 | HSP0005037      | Kwame Sackey     | Chest pain                 | Scheduled
+ 2026-12-19 14:00:00 | HSP0003500      | Afua Owusu       | Diabetes review            | Scheduled
+ 2026-12-19 14:30:00 | HSP0001095      | Ebo Nkansah      | Routine check-up           | Scheduled
+ 2026-12-19 14:45:00 | HSP0014605      | Emmanuel Kuffour | Toothache                  | Scheduled
+ 2026-12-19 15:15:00 | HSP0007132      | Afua Dogbe       | Diabetes review            | Scheduled
+ 2026-12-19 15:45:00 | HSP0007598      | Afua Osei        | Antenatal visit            | Scheduled
+ 2026-12-19 16:15:00 | HSP0014062      | Enyonam Owusu    | Abdominal pain             | Scheduled
+ 2026-12-19 16:30:00 | HSP0019880      | Linda Asante     | Toothache                  | Scheduled
+ 2026-12-20 11:45:00 | HSP0019697      | Samuel Kumi      | Toothache                  | Scheduled
+ 2026-12-20 12:00:00 | HSP0009594      | Adwoa Bonsu      | Toothache                  | Scheduled
+ 2026-12-20 13:15:00 | HSP0002982      | Adwoa Ansah      | Follow-up visit            | Scheduled
+ 2026-12-20 16:15:00 | HSP0000772      | Serwaa Nkansah   | Abdominal pain             | Scheduled
+ 2026-12-20 16:30:00 | HSP0014731      | Fiifi Sackey     | Joint pain                 | Scheduled
+(82 rows)
+
+==== Q3. Doctors with the highest number of appointments [CTE + RANK() window] ====
+ rank |      doctor      |   specialization    | total_appointments 
+------+------------------+---------------------+--------------------
+    1 | Fiifi Acheampong | Ophthalmology       |               8467
+    2 | Kofi Antwi       | Internal Medicine   |               8420
+    3 | Selorm Dogbe     | Orthopaedic Surgery |               8413
+    4 | Afua Gyamfi      | General Surgery     |               8399
+    5 | Kwame Asante     | Family Medicine     |               8394
+(5 rows)
+
+==== Q4. Total revenue generated by each department (billed vs collected) ====
+     department_name      | bills | total_billed_ghs | total_collected_ghs | outstanding_ghs 
+--------------------------+-------+------------------+---------------------+-----------------
+ Cardiology               | 19677 |      11370768.00 |          9751655.20 |      1619112.80
+ Surgery                  | 19678 |       9395204.60 |          8062371.40 |      1332833.20
+ Obstetrics & Gynaecology | 19594 |       7948172.40 |          6831756.95 |      1116415.45
+ Internal Medicine        | 19669 |       7685812.90 |          6632544.15 |      1053268.75
+ Eye Clinic               | 19746 |       6471548.20 |          5558714.40 |       912833.80
+ Paediatrics              | 19553 |       6451293.80 |          5543607.85 |       907685.95
+ Dental                   | 19366 |       5951914.70 |          5113062.50 |       838852.20
+ General Outpatient (OPD) | 19334 |       4872058.60 |          4193284.05 |       678774.55
+(8 rows)
+
+==== Q5. Patients with outstanding bills (top 15 by amount owed, plus overall totals) ====
+ hospital_number |     patient      |   phone    | unpaid_bills | amount_owed_ghs 
+-----------------+------------------+------------+--------------+-----------------
+ HSP0000592      | Maame Acheampong | 0241021904 |            8 |         3193.40
+ HSP0000214      | Serwaa Lamptey   | 0571007918 |            8 |         3028.70
+ HSP0002575      | Yaw Asante       | 0261095275 |            8 |         3026.65
+ HSP0003060      | Grace Sackey     | 0501113220 |            7 |         3025.80
+ HSP0000733      | Kwesi Ofori      | 0271027121 |            6 |         3020.60
+ HSP0002535      | Selorm Kumi      | 0261093795 |            8 |         3006.50
+ HSP0003762      | Priscilla Addo   | 0551139194 |            6 |         2896.30
+ HSP0000952      | Yaa Adjei        | 0241035224 |            8 |         2876.50
+ HSP0003805      | Kwame Kumi       | 0271140785 |            9 |         2858.25
+ HSP0006279      | Kofi Quartey     | 0261232323 |            5 |         2856.50
+ HSP0000726      | Akua Osei        | 0571026862 |            8 |         2833.80
+ HSP0001252      | Grace Mensah     | 0501046324 |            7 |         2738.10
+ HSP0000292      | Naa Lamptey      | 0501010804 |            8 |         2724.10
+ HSP0001788      | Akua Lamptey     | 0501066156 |            7 |         2682.90
+ HSP0000115      | Isaac Ofori      | 0201004255 |            5 |         2582.50
+(15 rows)
+
+ patients_owing | total_outstanding_ghs 
+----------------+-----------------------
+          15375 |            8460976.70
+(1 row)
+
+==== Q6. Patients who visited more than three times [CTE + HAVING] ====
+ hospital_number |    patient     | completed_visits | first_visit | last_visit 
+-----------------+----------------+------------------+-------------+------------
+ HSP0000212      | Efua Addo      |               28 | 2025-01-03  | 2026-11-23
+ HSP0002454      | Akosua Lamptey |               27 | 2025-01-03  | 2026-09-11
+ HSP0003638      | Serwaa Kumi    |               26 | 2025-01-26  | 2026-11-06
+ HSP0002658      | Abena Badu     |               26 | 2025-03-04  | 2026-12-12
+ HSP0001145      | Prince Addo    |               26 | 2025-01-03  | 2026-12-02
+ HSP0000643      | Prince Quaye   |               26 | 2025-01-15  | 2026-12-02
+ HSP0003576      | Serwaa Kumi    |               26 | 2025-03-24  | 2026-11-12
+ HSP0002342      | Adjoa Sackey   |               26 | 2025-01-10  | 2026-11-17
+ HSP0000631      | Fiifi Badu     |               26 | 2025-01-05  | 2026-12-10
+ HSP0002485      | Kwabena Gyamfi |               25 | 2025-01-14  | 2026-10-28
+ HSP0000817      | Kwabena Tetteh |               25 | 2025-01-10  | 2026-12-04
+ HSP0002679      | Kwaku Appiah   |               25 | 2025-02-01  | 2026-11-11
+ HSP0000046      | Efua Owusu     |               25 | 2025-01-03  | 2026-12-14
+ HSP0000571      | Yaw Owusu      |               25 | 2025-01-05  | 2026-12-04
+ HSP0000378      | Adwoa Darko    |               25 | 2025-02-16  | 2026-11-29
+(15 rows)
+
+ patients_with_more_than_3_visits 
+----------------------------------
+                            17941
+(1 row)
+
+==== Q7. Monthly hospital revenue report [CTE + running-total and LAG window functions] ====
+  month   | payments | revenue_ghs | running_total_ghs | change_vs_prev_month_pct 
+----------+----------+-------------+-------------------+--------------------------
+ 2025-Jan |     5155 |  1839870.35 |        1839870.35 |                         
+ 2025-Feb |     5656 |  2018670.80 |        3858541.15 |                      9.7
+ 2025-Mar |     6365 |  2279070.90 |        6137612.05 |                     12.9
+ 2025-Apr |     6114 |  2190702.35 |        8328314.40 |                     -3.9
+ 2025-May |     6198 |  2242382.40 |       10570696.80 |                      2.4
+ 2025-Jun |     5988 |  2138184.50 |       12708881.30 |                     -4.6
+ 2025-Jul |     6239 |  2237359.05 |       14946240.35 |                      4.6
+ 2025-Aug |     6309 |  2267830.70 |       17214071.05 |                      1.4
+ 2025-Sep |     6088 |  2188023.60 |       19402094.65 |                     -3.5
+ 2025-Oct |     6238 |  2234184.50 |       21636279.15 |                      2.1
+ 2025-Nov |     6003 |  2185011.55 |       23821290.70 |                     -2.2
+ 2025-Dec |     6212 |  2240639.95 |       26061930.65 |                      2.5
+ 2026-Jan |     6150 |  2217340.50 |       28279271.15 |                     -1.0
+ 2026-Feb |     5594 |  2010725.90 |       30289997.05 |                     -9.3
+ 2026-Mar |     6357 |  2290242.80 |       32580239.85 |                     13.9
+ 2026-Apr |     6091 |  2200544.05 |       34780783.90 |                     -3.9
+ 2026-May |     6192 |  2209078.35 |       36989862.25 |                      0.4
+ 2026-Jun |     5973 |  2149907.90 |       39139770.15 |                     -2.7
+ 2026-Jul |     6285 |  2249465.30 |       41389235.45 |                      4.6
+ 2026-Aug |     6331 |  2284618.40 |       43673853.85 |                      1.6
+ 2026-Sep |     5991 |  2159566.15 |       45833420.00 |                     -5.5
+ 2026-Oct |     6266 |  2244997.20 |       48078417.20 |                      4.0
+ 2026-Nov |     6102 |  2181803.35 |       50260220.55 |                     -2.8
+ 2026-Dec |     4003 |  1426775.95 |       51686996.50 |                    -34.6
+(24 rows)
+
+==== Q8. Rank doctors by consultations performed (overall and within department) [window functions] ====
+ overall_rank | rank_in_department |      doctor      |     department_name      | consultations 
+--------------+--------------------+------------------+--------------------------+---------------
+            1 |                  1 | Fiifi Acheampong | Eye Clinic               |          6677
+            2 |                  1 | Kwesi Annan      | Cardiology               |          6615
+            3 |                  1 | Abena Owusu      | Paediatrics              |          6604
+            4 |                  1 | Kofi Antwi       | Internal Medicine        |          6590
+            5 |                  1 | Kwame Asante     | General Outpatient (OPD) |          6588
+            6 |                  2 | Kwabena Frimpong | Internal Medicine        |          6581
+            7 |                  1 | Selorm Dogbe     | Surgery                  |          6579
+            8 |                  1 | Nana Agyeman     | Obstetrics & Gynaecology |          6565
+            8 |                  2 | Yaa Opoku        | Cardiology               |          6565
+            9 |                  2 | Afua Gyamfi      | Surgery                  |          6556
+           10 |                  2 | Esi Addo         | Obstetrics & Gynaecology |          6548
+           11 |                  3 | Nii Tetteh       | Surgery                  |          6543
+           12 |                  2 | Jojo Badu        | Eye Clinic               |          6540
+           13 |                  3 | Maame Tagoe      | Eye Clinic               |          6529
+           14 |                  2 | Efua Quaye       | Paediatrics              |          6503
+           15 |                  3 | Adwoa Nyarko     | Internal Medicine        |          6498
+           16 |                  3 | Ebo Lamptey      | Cardiology               |          6497
+           17 |                  3 | Ama Sarpong      | Obstetrics & Gynaecology |          6481
+           18 |                  1 | Mawuli Bonsu     | Dental                   |          6462
+           19 |                  2 | Dzifa Ansah      | Dental                   |          6456
+           20 |                  2 | Yaw Boateng      | General Outpatient (OPD) |          6454
+           21 |                  3 | Serwaa Kuffour   | Dental                   |          6448
+           22 |                  3 | Kojo Darko       | Paediatrics              |          6446
+           23 |                  3 | Akosua Mensah    | General Outpatient (OPD) |          6292
+(24 rows)
+
+==== Q9. Average consultation charge by department [CTE] ====
+     department_name      | consultations | avg_consultation_fee_ghs | avg_total_bill_ghs 
+--------------------------+---------------+--------------------------+--------------------
+ Cardiology               |         19677 |                   466.51 |             577.87
+ Surgery                  |         19678 |                   366.72 |             477.45
+ Obstetrics & Gynaecology |         19594 |                   293.30 |             405.64
+ Internal Medicine        |         19669 |                   276.64 |             390.76
+ Eye Clinic               |         19746 |                   216.88 |             327.74
+ Paediatrics              |         19553 |                   216.48 |             329.94
+ Dental                   |         19366 |                   193.35 |             307.34
+ General Outpatient (OPD) |         19334 |                   139.99 |             251.99
+(8 rows)
+
+==== Q10. Appointments that have not been completed ====
+  status   | appointments 
+-----------+--------------
+ No-Show   |        19668
+ Cancelled |        19574
+ Scheduled |         4141
+(3 rows)
+
+-- Next 10 upcoming (Scheduled) appointments
+ appointment_id |    scheduled_at     |    patient    |      doctor      |  status   
+----------------+---------------------+---------------+------------------+-----------
+          37042 | 2026-12-17 08:00:00 | Gifty Ansah   | Abena Owusu      | Scheduled
+          93249 | 2026-12-17 08:00:00 | Prince Appiah | Efua Quaye       | Scheduled
+          27939 | 2026-12-17 08:00:00 | Yaw Agyeman   | Selorm Dogbe     | Scheduled
+         141663 | 2026-12-17 08:00:00 | Dzifa Sackey  | Maame Tagoe      | Scheduled
+         122878 | 2026-12-17 08:00:00 | Akwasi Quaye  | Mawuli Bonsu     | Scheduled
+         128789 | 2026-12-17 08:15:00 | Nana Asante   | Nii Tetteh       | Scheduled
+          10847 | 2026-12-17 08:15:00 | Adjoa Opoku   | Fiifi Acheampong | Scheduled
+          76172 | 2026-12-17 08:15:00 | Prince Osei   | Ebo Lamptey      | Scheduled
+         189333 | 2026-12-17 08:15:00 | Jojo Dogbe    | Adwoa Nyarko     | Scheduled
+          21578 | 2026-12-17 08:15:00 | Adjoa Quartey | Abena Owusu      | Scheduled
+(10 rows)
+

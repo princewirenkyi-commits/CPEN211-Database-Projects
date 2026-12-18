@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<section class="stats">
+  <div class="stat"><b>{{ totals.documents }}</b><span>Documents</span></div>
+  <div class="stat"><b>{{ totals.chunks }}</b><span>Text chunks</span></div>
+  <div class="stat"><b>{{ totals.embeddings }}</b><span>Embeddings (384-d)</span></div>
+  <div class="stat"><b>{{ totals.ai_questions }}</b><span>AI questions asked</span></div>
+  <div class="stat"><b>{{ totals.avg_rag_ms or '–' }}<small>{{ ' ms' if totals.avg_rag_ms }}</small></b><span>Avg. assistant answer time</span></div>
+</section>
+
+<div class="grid2">
+<section class="card">
+  <h2>Documents by department</h2>
+  {% for r in by_dept %}
+  <div class="bar-row">
+    <span class="bar-label">{{ r.department_name }}</span>
+    <span class="bar"><i style="width: {{ (100 * r.documents / max_dept)|round(1) }}%"></i></span>
+    <span class="bar-val">{{ r.documents }} <small>({{ r.chunks }} chunks)</small></span>
+  </div>
+  {% endfor %}
+</section>
+<section class="card">
+  <h2>Documents by category</h2>
+  <table>
+    <tr><th>Category</th><th class="num">Documents</th></tr>
+    {% for r in by_cat %}<tr><td><a href="/documents?category={{ r.category_name|urlencode }}">{{ r.category_name }}</a></td><td class="num">{{ r.documents }}</td></tr>{% endfor %}
+  </table>
+  <h2>AI usage</h2>
+  <table>
+    <tr><th>Feature</th><th class="num">Questions</th><th class="num">Avg. ms</th></tr>
+    {% for r in by_type %}<tr><td>{{ r.query_type }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.avg_ms }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">No questions yet.</td></tr>{% endfor %}
+  </table>
+</section>
+</div>
+{% endblock %}

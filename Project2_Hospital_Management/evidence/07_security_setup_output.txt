@@ -1,0 +1,92 @@
+Pager usage is off.
+DO
+psql:sql/06_security.sql:37: NOTICE:  role "admin_kofi" is already a member of role "hospital_admin"
+GRANT ROLE
+psql:sql/06_security.sql:38: NOTICE:  role "dr_asante" is already a member of role "hospital_doctor"
+psql:sql/06_security.sql:38: NOTICE:  role "dr_owusu" is already a member of role "hospital_doctor"
+psql:sql/06_security.sql:38: NOTICE:  role "dr_antwi" is already a member of role "hospital_doctor"
+GRANT ROLE
+psql:sql/06_security.sql:39: NOTICE:  role "reception_ama" is already a member of role "hospital_receptionist"
+GRANT ROLE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+DROP POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+GRANT
+-- receptionist can delete patients? (after GRANT)
+ can_delete 
+------------
+ t
+(1 row)
+
+REVOKE
+-- receptionist can delete patients? (after REVOKE)
+ can_delete 
+------------
+ f
+(1 row)
+
+==== Role membership ====
+  login_user   |       member_of       
+---------------+-----------------------
+ admin_kofi    | hospital_admin
+ dr_antwi      | hospital_doctor
+ dr_asante     | hospital_doctor
+ dr_owusu      | hospital_doctor
+ reception_ama | hospital_receptionist
+(5 rows)
+
+==== Table privileges per role (Y = allowed) ====
+  table_name   |        administrator        |        doctor        |     receptionist     
+---------------+-----------------------------+----------------------+----------------------
+ appointments  | SELECT/INSERT/UPDATE/DELETE | SELECT,UPDATE        | SELECT,INSERT,UPDATE
+ bill_items    | SELECT/INSERT/UPDATE/DELETE |                      | 
+ bills         | SELECT/INSERT/UPDATE/DELETE |                      | 
+ consultations | SELECT/INSERT/UPDATE/DELETE | SELECT,INSERT,UPDATE | 
+ departments   | SELECT/INSERT/UPDATE/DELETE | SELECT               | SELECT
+ doctors       | SELECT/INSERT/UPDATE/DELETE | SELECT               | SELECT
+ medications   | SELECT/INSERT/UPDATE/DELETE | SELECT               | 
+ patients      | SELECT/INSERT/UPDATE/DELETE | SELECT               | SELECT,INSERT,UPDATE
+ payments      | SELECT/INSERT/UPDATE/DELETE |                      | 
+ prescriptions | SELECT/INSERT/UPDATE/DELETE | SELECT,INSERT,UPDATE | 
+(10 rows)
+

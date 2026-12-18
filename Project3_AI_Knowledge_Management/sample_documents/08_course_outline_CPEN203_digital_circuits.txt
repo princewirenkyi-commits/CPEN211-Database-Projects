@@ -1,0 +1,29 @@
+COURSE OUTLINE: CPEN 203 DIGITAL CIRCUITS (3 credits)
+Department of Computer Engineering - Level 200, First Semester
+(Sample document prepared for the CPEN 211 database project. Not an official University publication.)
+
+1. Course description
+The course covers number systems, Boolean algebra, logic gates, simplification of logic functions using Karnaugh maps, combinational circuits (adders, multiplexers, decoders), sequential circuits (latches, flip-flops, registers, counters) and finite state machines, including the design of sequence detectors.
+
+2. Prerequisite
+None. Students are expected to be familiar with basic algebra.
+
+3. Laboratory
+There are six laboratory sessions using breadboards and logic trainers, and simulation software. Laboratory attendance is compulsory; each missed laboratory without a valid excuse scores zero. Lab reports are due one week after each session.
+
+4. Topics
+- Number systems and codes: binary, octal, hexadecimal, BCD, Gray code
+- Boolean algebra and De Morgan's theorems
+- Karnaugh maps and Quine-McCluskey minimisation
+- Half adders, full adders, ripple-carry and carry-lookahead adders
+- Multiplexers, demultiplexers, encoders and decoders
+- SR, D, JK and T flip-flops; timing diagrams
+- Synchronous and asynchronous counters
+- Moore and Mealy finite state machines; state tables and state diagrams
+- Design of sequence detectors (for example, detecting the pattern 1011)
+
+5. Assessment
+Laboratory reports: 20 percent; Quizzes and assignments: 10 percent; Mid-semester test: 10 percent; Final examination: 60 percent.
+
+6. Contact
+Questions about the course should be posted on the course page of the learning management system. The lecturer holds office hours on Wednesdays from 2:00 pm to 4:00 pm.

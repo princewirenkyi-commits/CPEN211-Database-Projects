@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Knowledge Hub{% endblock %} · University KMS</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo">◆</span> University Knowledge Hub</a>
+  <nav>
+    <a href="/" class="{{ 'on' if request.url.path == '/' }}">Dashboard</a>
+    <a href="/documents" class="{{ 'on' if request.url.path.startswith('/documents') }}">Documents</a>
+    <a href="/search" class="{{ 'on' if request.url.path == '/search' }}">Search</a>
+    <a href="/assistant" class="{{ 'on' if request.url.path == '/assistant' }}">AI Assistant</a>
+    <a href="/nl2sql" class="{{ 'on' if request.url.path == '/nl2sql' }}">Ask the Data</a>
+  </nav>
+  <span class="llm {{ 'ok' if llm_ok else 'off' }}" title="Local language model">{{ llm_model }} · {{ 'online' if llm_ok else 'offline' }}</span>
+</header>
+<main>
+  {% if msg %}<div class="flash">{{ msg }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>CPEN 211 Project 3 · PostgreSQL + pgvector + all-MiniLM-L6-v2 + Ollama · documents are samples, not official regulations</footer>
+</body>
+</html>

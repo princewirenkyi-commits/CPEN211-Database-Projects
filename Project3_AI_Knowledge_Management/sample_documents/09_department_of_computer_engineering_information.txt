@@ -1,0 +1,31 @@
+DEPARTMENT OF COMPUTER ENGINEERING: DEPARTMENTAL INFORMATION
+School of Engineering Sciences
+(Sample document prepared for the CPEN 211 database project. Not an official University publication.)
+
+1. About the department
+The Department of Computer Engineering trains engineers who design computer hardware, embedded systems, networks and software. The department offers a four-year BSc Computer Engineering programme accredited by the Ghana Tertiary Education Commission, and MPhil and PhD programmes in Computer Engineering.
+
+2. Programme structure (BSc)
+Level 100: common engineering foundation (mathematics, physics, programming, engineering drawing).
+Level 200: digital circuits, database systems, discrete mathematics, C++ programming, circuit theory.
+Level 300: computer architecture, operating systems, data communication, microprocessors, software engineering.
+Level 400: final-year project, embedded systems, computer networks, artificial intelligence and electives.
+Students complete an eight-week industrial attachment during the long vacation after Level 300.
+
+3. Laboratories and facilities
+- Digital and Embedded Systems Laboratory
+- Networks and Cybersecurity Laboratory
+- Software and Database Laboratory (40 workstations with PostgreSQL, Python and development tools)
+- Robotics and IoT Laboratory
+Laboratories are open from 8:00 am to 8:00 pm on weekdays. Students must sign the laboratory register and may not eat or drink inside.
+
+4. Final-year project
+Each final-year student carries out an individual or group project under a supervisor. Topics are allocated at the start of Level 400. The project is assessed through a proposal defence, a written report and a final oral presentation.
+
+5. Contacts
+Head of Department's office: Engineering Block A, Room 3.1.
+Departmental Registry (registration problems, transcripts, letters): Engineering Block A, Room 3.4, open 9:00 am to 4:00 pm.
+Academic advisors are assigned by level; the list is posted on the departmental notice board and the learning management system.
+
+6. Student association
+The Computer Engineering Students' Association organises tutorials, a coding competition and an annual career fair with industry partners.

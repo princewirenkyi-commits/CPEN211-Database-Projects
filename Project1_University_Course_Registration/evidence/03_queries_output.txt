@@ -1,0 +1,175 @@
+==== Q1. All students in a particular department (Computer Engineering) [JOIN] ====
+ student_id |  student_name  |      programme_name      | current_level | status 
+------------+----------------+--------------------------+---------------+--------
+   22456820 | Kwesi Annan    | BSc Computer Engineering |           200 | Active
+   22419129 | Naa Appiah     | BSc Computer Engineering |           200 | Active
+   22496317 | Aseye Asante   | BSc Computer Engineering |           200 | Active
+   22496572 | Aseye Bonsu    | BSc Computer Engineering |           200 | Active
+   22416758 | Dzifa Dogbe    | BSc Computer Engineering |           200 | Active
+   22472103 | Ebo Kuffour    | BSc Computer Engineering |           200 | Active
+   22442342 | Naa Lamptey    | BSc Computer Engineering |           200 | Active
+   22451108 | Yaa Mensah     | BSc Computer Engineering |           200 | Active
+   22471842 | Nana Osei      | BSc Computer Engineering |           200 | Active
+   22435211 | Selorm Quartey | BSc Computer Engineering |           200 | Active
+(10 rows)
+
+==== Q2. All courses offered by a department (Computer Engineering) [JOIN] ====
+ course_code |             course_title             | credit_hours | course_level | course_type 
+-------------+--------------------------------------+--------------+--------------+-------------
+ CPEN 201    | Introduction to Computer Engineering |            3 |          200 | Core
+ CPEN 203    | Digital Circuits                     |            3 |          200 | Core
+ CPEN 211    | Database System Design               |            3 |          200 | Core
+ CPEN 213    | Discrete Mathematics                 |            3 |          200 | Core
+ CPEN 215    | C++ Programming                      |            3 |          200 | Core
+(5 rows)
+
+==== Q3. All courses registered by a particular student (22419129) [JOIN] ====
+ academic_year | sem | course_code |             course_title             | credit_hours |   status   
+---------------+-----+-------------+--------------------------------------+--------------+------------
+ 2025/2026     |   1 | CPEN 201    | Introduction to Computer Engineering |            3 | Registered
+ 2025/2026     |   1 | CPEN 203    | Digital Circuits                     |            3 | Registered
+ 2025/2026     |   1 | CPEN 213    | Discrete Mathematics                 |            3 | Registered
+ 2025/2026     |   1 | MATH 223    | Calculus II                          |            3 | Registered
+ 2025/2026     |   2 | CPEN 211    | Database System Design               |            3 | Registered
+ 2025/2026     |   2 | CPEN 215    | C++ Programming                      |            3 | Registered
+ 2025/2026     |   2 | MATH 225    | Linear Algebra                       |            3 | Registered
+ 2026/2027     |   1 | UGRC 220    | Introduction to African Studies      |            3 | Registered
+(8 rows)
+
+==== Q4. Number of students registered for each course [LEFT JOIN + GROUP BY + COUNT] ====
+ course_code |             course_title             | students_registered 
+-------------+--------------------------------------+---------------------
+ MATH 223    | Calculus II                          |                  30
+ MATH 225    | Linear Algebra                       |                  17
+ UGRC 220    | Introduction to African Studies      |                  17
+ CPEN 213    | Discrete Mathematics                 |                  15
+ CPEN 201    | Introduction to Computer Engineering |                  10
+ CPEN 203    | Digital Circuits                     |                  10
+ AREN 203    | Soil and Water Engineering           |                   7
+ CPEN 215    | C++ Programming                      |                   7
+ CPEN 211    | Database System Design               |                   6
+ BMEN 201    | Human Anatomy for Engineers          |                   5
+ BMEN 203    | Biomaterials I                       |                   5
+ FPEN 201    | Food Chemistry                       |                   5
+ FPEN 203    | Unit Operations I                    |                   5
+ MTEN 201    | Structure of Materials               |                   5
+ MTEN 203    | Thermodynamics of Materials          |                   5
+ AREN 201    | Farm Power and Machinery             |                   4
+(16 rows)
+
+==== Q5. Lecturers and the courses they teach [multi-table JOIN + STRING_AGG] ====
+      lecturer       | dept |                                                              courses_taught                                                              
+---------------------+------+------------------------------------------------------------------------------------------------------------------------------------------
+ Dr Adwoa Nyarko     | AREN | AREN 201 Farm Power and Machinery; AREN 203 Soil and Water Engineering
+ Dr Akosua Boateng   | BMEN | BMEN 201 Human Anatomy for Engineers
+ Dr Ama Sarpong      | MTEN | MTEN 201 Structure of Materials
+ Dr Esi Addo         | MATH | MATH 225 Linear Algebra; UGRC 220 Introduction to African Studies
+ Dr Kojo Antwi       | FPEN | FPEN 203 Unit Operations I
+ Dr Kwame Asante     | CPEN | CPEN 201 Introduction to Computer Engineering; CPEN 203 Digital Circuits; CPEN 211 Database System Design; CPEN 213 Discrete Mathematics
+ Dr Yaw Darko        | BMEN | BMEN 203 Biomaterials I
+ Mr Kofi Mensah      | CPEN | CPEN 203 Digital Circuits; CPEN 215 C++ Programming
+ Mr Kwabena Frimpong | MTEN | MTEN 203 Thermodynamics of Materials
+ Prof Abena Owusu    | CPEN | CPEN 211 Database System Design
+ Prof Efua Quaye     | FPEN | FPEN 201 Food Chemistry
+ Prof Nii Tetteh     | MATH | MATH 223 Calculus II
+(12 rows)
+
+==== Q6. Students who have NOT registered for any course [NOT EXISTS subquery] ====
+ student_id | student_name |  status  
+------------+--------------+----------
+   22426001 | Akua Amoah   | Active
+   22424515 | Afua Gyamfi  | Deferred
+(2 rows)
+
+==== Q7. Students who registered for more than three courses [GROUP BY + HAVING] ====
+ student_id |  student_name   | courses_registered 
+------------+-----------------+--------------------
+   22419129 | Naa Appiah      |                  8
+   22456820 | Kwesi Annan     |                  8
+   22472103 | Ebo Kuffour     |                  8
+   22496317 | Aseye Asante    |                  8
+   22410760 | Akwasi Owusu    |                  7
+   22435211 | Selorm Quartey  |                  7
+   22451108 | Yaa Mensah      |                  7
+   22489902 | Yaa Tagoe       |                  7
+   22490276 | Akua Ansah      |                  7
+   22438301 | Serwaa Ofori    |                  6
+   22436479 | Kwabena Agyeman |                  5
+   22448823 | Akua Bonsu      |                  5
+   22485665 | Kofi Kuffour    |                  5
+   22416758 | Dzifa Dogbe     |                  4
+   22426334 | Yaa Opoku       |                  4
+   22428409 | Abena Kuffour   |                  4
+   22430946 | Efua Asante     |                  4
+   22442342 | Naa Lamptey     |                  4
+   22454128 | Mawuli Owusu    |                  4
+   22458712 | Yaw Osei        |                  4
+   22462561 | Maame Quartey   |                  4
+   22471261 | Adwoa Ofori     |                  4
+   22471842 | Nana Osei       |                  4
+   22481896 | Esi Opoku       |                  4
+   22483896 | Serwaa Annan    |                  4
+   22488597 | Akua Agyeman    |                  4
+   22496572 | Aseye Bonsu     |                  4
+(27 rows)
+
+==== Q8. Average score for each course [AVG + ROUND] ====
+ course_code |             course_title             | results_recorded | average_score | lowest | highest 
+-------------+--------------------------------------+------------------+---------------+--------+---------
+ MTEN 201    | Structure of Materials               |                5 |         85.34 |  67.60 |  100.00
+ AREN 203    | Soil and Water Engineering           |                4 |         83.45 |  74.30 |   90.50
+ AREN 201    | Farm Power and Machinery             |                4 |         77.98 |  60.80 |   88.40
+ CPEN 215    | C++ Programming                      |                6 |         75.20 |  59.80 |   84.70
+ FPEN 201    | Food Chemistry                       |                5 |         72.26 |  65.20 |   78.60
+ MATH 225    | Linear Algebra                       |               11 |         71.70 |  59.00 |   90.40
+ MATH 223    | Calculus II                          |               30 |         71.68 |  45.60 |   94.60
+ CPEN 201    | Introduction to Computer Engineering |               10 |         71.19 |  62.10 |   89.90
+ CPEN 213    | Discrete Mathematics                 |               15 |         70.35 |  54.40 |   86.30
+ UGRC 220    | Introduction to African Studies      |               13 |         70.19 |  55.80 |   87.90
+ FPEN 203    | Unit Operations I                    |                5 |         68.42 |  57.00 |   80.10
+ MTEN 203    | Thermodynamics of Materials          |                5 |         66.78 |  37.30 |   85.20
+ CPEN 203    | Digital Circuits                     |               10 |         66.48 |  47.60 |   82.70
+ BMEN 203    | Biomaterials I                       |                5 |         66.24 |  57.30 |   80.30
+ CPEN 211    | Database System Design               |                6 |         65.57 |  49.00 |   76.70
+ BMEN 201    | Human Anatomy for Engineers          |                5 |         62.40 |  52.20 |   69.40
+(16 rows)
+
+==== Q9. Student with the highest score in each course [correlated subquery] ====
+ course_code | student_id |   top_student   | total_score 
+-------------+------------+-----------------+-------------
+ AREN 201    |   22448823 | Akua Bonsu      |       88.40
+ AREN 203    |   22483896 | Serwaa Annan    |       90.50
+ BMEN 201    |   22410760 | Akwasi Owusu    |       69.40
+ BMEN 203    |   22410760 | Akwasi Owusu    |       80.30
+ CPEN 201    |   22442342 | Naa Lamptey     |       89.90
+ CPEN 203    |   22442342 | Naa Lamptey     |       82.70
+ CPEN 211    |   22496317 | Aseye Asante    |       76.70
+ CPEN 213    |   22496572 | Aseye Bonsu     |       86.30
+ CPEN 215    |   22419129 | Naa Appiah      |       84.70
+ FPEN 201    |   22484751 | Naa Badu        |       78.60
+ FPEN 203    |   22436479 | Kwabena Agyeman |       80.10
+ MATH 223    |   22436479 | Kwabena Agyeman |       94.60
+ MATH 225    |   22451108 | Yaa Mensah      |       90.40
+ MTEN 201    |   22430946 | Efua Asante     |      100.00
+ MTEN 203    |   22488597 | Akua Agyeman    |       85.20
+ UGRC 220    |   22448823 | Akua Bonsu      |       87.90
+(16 rows)
+
+==== Q10. Academic transcript for student 22419129 (with semester GPA) ====
+ academic_year | sem | course_code |             course_title             | cr | class_score | exam_score | total_score | grade | grade_point | semester_gpa 
+---------------+-----+-------------+--------------------------------------+----+-------------+------------+-------------+-------+-------------+--------------
+ 2025/2026     |   1 | CPEN 201    | Introduction to Computer Engineering |  3 |       21.30 |      40.80 |       62.10 | C     |        2.00 |         2.63
+ 2025/2026     |   1 | CPEN 203    | Digital Circuits                     |  3 |       26.10 |      34.60 |       60.70 | C     |        2.00 |         2.63
+ 2025/2026     |   1 | CPEN 213    | Discrete Mathematics                 |  3 |       29.40 |      56.00 |       85.40 | A     |        4.00 |         2.63
+ 2025/2026     |   1 | MATH 223    | Calculus II                          |  3 |       36.20 |      33.40 |       69.60 | C+    |        2.50 |         2.63
+ 2025/2026     |   2 | CPEN 211    | Database System Design               |  3 |       36.60 |      28.30 |       64.90 | C     |        2.00 |         3.17
+ 2025/2026     |   2 | CPEN 215    | C++ Programming                      |  3 |       34.90 |      49.80 |       84.70 | A     |        4.00 |         3.17
+ 2025/2026     |   2 | MATH 225    | Linear Algebra                       |  3 |       30.70 |      47.60 |       78.30 | B+    |        3.50 |         3.17
+(7 rows)
+
+==== Q10b. Transcript summary: cumulative GPA (CGPA) for student 22419129 ====
+ student_id | student_name |      programme_name      | credits_completed | cgpa 
+------------+--------------+--------------------------+-------------------+------
+   22419129 | Naa Appiah   | BSc Computer Engineering |                21 | 2.86
+(1 row)
+

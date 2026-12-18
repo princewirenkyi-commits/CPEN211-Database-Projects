@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Patients</h1>
+<form class="card row" method="get">
+  <div><label for="q">Search by name, hospital number or phone</label>
+    <input id="q" name="q" value="{{ term }}" placeholder="e.g. Mensah, HSP0000010, 0241009472"></div>
+  <div style="flex:0 0 auto"><button>Search</button></div>
+  {% if me.role != 'hospital_doctor' %}
+  <div style="flex:0 0 auto"><a class="btn ghost" style="background:#fff;color:var(--brand);border:1px solid var(--brand)" href="{{ url_for('patient_new') }}">+ Register patient</a></div>
+  {% endif %}
+</form>
+{% if term %}
+<div class="tablewrap"><table>
+  <tr><th>Hospital no.</th><th>Name</th><th class="hide-sm">Gender</th><th class="hide-sm">Date of birth</th><th>Phone</th></tr>
+  {% for p in rows %}
+  <tr><td><a href="{{ url_for('patient_detail', pid=p.patient_id) }}">{{ p.hospital_number }}</a></td>
+      <td>{{ p.first_name }} {{ p.last_name }}</td><td class="hide-sm">{{ p.gender }}</td>
+      <td class="hide-sm">{{ p.date_of_birth }}</td><td>{{ p.phone }}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">No matching patients.</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

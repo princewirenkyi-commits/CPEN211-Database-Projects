@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Accra Care Hospital{% endblock %}
+{% block body %}
+<div class="login card">
+  <h1>✚ Accra Care Hospital</h1>
+  <p class="muted">Sign in with your hospital database account.</p>
+  <form method="post">
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required autofocus>
+    <label for="p" style="margin-top:10px">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button style="margin-top:14px;width:100%">Sign in</button>
+  </form>
+  <p class="hint">Demo accounts (fictional, local test database): <br>
+    <b>admin_kofi</b> (Administrator) · <b>dr_asante</b>, <b>dr_owusu</b>, <b>dr_antwi</b> (Doctors) · <b>reception_ama</b> (Receptionist).<br>
+    The passwords are in <code>sql/06_security.sql</code>.</p>
+</div>
+{% endblock %}

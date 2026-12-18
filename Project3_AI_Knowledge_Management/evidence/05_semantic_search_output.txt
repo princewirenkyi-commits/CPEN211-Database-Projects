@@ -1,0 +1,53 @@
+TASK 4 - SEMANTIC SEARCH
+SQL used (the question vector is passed as parameter %(q)s):
+    SELECT c.chunk_id, c.document_id, c.chunk_index, c.page_number, c.chunk_text,
+           d.title, d.file_name, cat.category_name, dp.department_name,
+           e.embedding <=> %(q)s            AS distance,       -- cosine distance (0 = same meaning)
+           1 - (e.embedding <=> %(q)s)      AS similarity      -- cosine similarity
+    FROM   document_embeddings e
+    JOIN   document_chunks     c   ON c.chunk_id = e.chunk_id
+    JOIN   documents           d   ON d.document_id = c.document_id
+    JOIN   document_categories cat ON cat.category_id = d.category_id
+    JOIN   departments         dp  ON dp.department_id = d.department_id
+    WHERE  d.is_approved
+    ORDER  BY e.embedding <=> %(q)s
+    LIMIT  %(k)s
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12242.85it/s]
+  assert m.get_sentence_embedding_dimension() == config.EMBED_DIM, "model dimension must match VECTOR(384)"
+
+Question: What are the requirements for graduating from the university?
+Top 5 passages (6251.9 ms, of which embedding the question 6238.0 ms):
+
+1. similarity 0.5659 | distance 0.4341 | Conditions for the Award of a Degree and Classification (chunk 1, 03_graduation_requirements_and_classification.txt)
+     AWARD OF A BACHELOR'S DEGREE AND CLASSIFICATION OF DEGREES Undergraduate Academic Regulations - Part
+     D (Sample document prepared for the CPEN 211 database project. Not an official University
+     publication.) 1. Eligibility for the award of a degree To be awarded a bachelor's degree, a
+     candidate must satisfy ALL of the following conditions: (a) obtain a minimum of 120 credits for a
+     three-year programm... 
+
+2. similarity 0.5523 | distance 0.4477 | Conditions for the Award of a Degree and Classification (chunk 0, 03_graduation_requirements_and_classification.txt)
+     CONDITIONS FOR THE AWARD OF A BACHELOR'S DEGREE AND CLASSIFICATION OF DEGREES Undergraduate Academic
+     Regulations - Part D (Sample document prepared for the CPEN 211 database project. Not an official
+     University publication.) 1.... 
+
+3. similarity 0.4897 | distance 0.5103 | Conditions for the Award of a Degree and Classification (chunk 2, 03_graduation_requirements_and_classification.txt)
+     approved industrial attachment where the programme requires one (Engineering students must complete
+     at least eight weeks of industrial attachment); and (h) clear all fees and University debts,
+     including library fines. 2. Maximum period of study A student must complete a four-year programme
+     within six academic years and a three-year programme within five academic years, excluding any
+     approved defer... 
+
+4. similarity 0.4497 | distance 0.5503 | Conditions for the Award of a Degree and Classification (chunk 3, 03_graduation_requirements_and_classification.txt)
+     3.59 Second Class (Lower Division): FGPA 2.00 - 2.99 Third Class: FGPA 1.50 - 1.99 Pass: FGPA 1.00 -
+     1.49 (awarded only on the recommendation of the Board of Examiners) 4. Congregation 4.1 Students who
+     satisfy the requirements are presented to the Academic Board for approval and graduate at the next
+     congregation. 4.2 A student who wishes to graduate must complete the online graduation clearance
+     fo... 
+
+5. similarity 0.4412 | distance 0.5588 | Regulations Governing Reassessment and Progression (chunk 3, 01_regulations_reassessment_and_progression.txt)
+     not more than two courses in the final semester may be permitted to take a resit examination before
+     the next congregation. The maximum grade obtainable in a resit is D. 6. Progression from one level
+     to the next 6.1 To progress to the next level, a student must have a CGPA of at least 1.50 at the
+     end of the academic year. 6.2 A student whose CGPA falls below 1.50 at the end of a semester is
+     placed ... 
+

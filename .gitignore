@@ -1,0 +1,15 @@
+# Python environments and caches (recreate with: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Database backup dumps: regenerate with Project2_Hospital_Management/tools/backup_restore.sh
+Project2_Hospital_Management/backups/*.dump
+
+# Project 3 uploads: copies of ingested files, including lecturers' course PDFs (not ours to publish)
+Project3_AI_Knowledge_Management/uploads/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

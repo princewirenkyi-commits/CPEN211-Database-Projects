@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8821.64it/s]
+  assert m.get_sentence_embedding_dimension() == config.EMBED_DIM, "model dimension must match VECTOR(384)"
+Ignoring wrong pointing object 5 0 (offset 0)
+Ignoring wrong pointing object 7 0 (offset 0)
+Ignoring wrong pointing object 16 0 (offset 0)
+Ignoring wrong pointing object 27 0 (offset 0)
+Ignoring wrong pointing object 44 0 (offset 0)
+Ignoring wrong pointing object 45 0 (offset 0)
+{'status': 'ingested', 'document_id': 1, 'title': 'Regulations Governing Reassessment and Progression', 'pages': 1, 'chunks': 5, 'seconds': 8.14}
+{'status': 'ingested', 'document_id': 2, 'title': 'Course Registration, Prerequisites and Credit Limits', 'pages': 1, 'chunks': 4, 'seconds': 0.46}
+{'status': 'ingested', 'document_id': 3, 'title': 'Conditions for the Award of a Degree and Classification', 'pages': 1, 'chunks': 4, 'seconds': 0.05}
+{'status': 'ingested', 'document_id': 4, 'title': 'Examination Rules and Academic Misconduct', 'pages': 1, 'chunks': 5, 'seconds': 0.25}
+{'status': 'ingested', 'document_id': 5, 'title': 'Grading System and Computation of GPA', 'pages': 1, 'chunks': 4, 'seconds': 0.03}
+{'status': 'ingested', 'document_id': 6, 'title': 'Student Handbook: Welfare, Accommodation and Support Services', 'pages': 1, 'chunks': 4, 'seconds': 0.03}
+{'status': 'ingested', 'document_id': 7, 'title': 'Course Outline: CPEN 211 Database System Design', 'pages': 1, 'chunks': 4, 'seconds': 0.03}
+{'status': 'ingested', 'document_id': 8, 'title': 'Course Outline: CPEN 203 Digital Circuits', 'pages': 1, 'chunks': 3, 'seconds': 0.26}
+{'status': 'ingested', 'document_id': 9, 'title': 'Department of Computer Engineering: Departmental Information', 'pages': 1, 'chunks': 3, 'seconds': 0.05}
+{'status': 'ingested', 'document_id': 10, 'title': 'FAQ: Registration, Fees and the Student Portal', 'pages': 1, 'chunks': 4, 'seconds': 0.04}
+{'status': 'ingested', 'document_id': 11, 'title': 'Deferment of Programme, Withdrawal and Leave of Absence', 'pages': 1, 'chunks': 3, 'seconds': 0.04}
+{'status': 'ingested', 'document_id': 12, 'title': 'Research: Low-Cost Solar-Powered IoT Smart Irrigation', 'pages': 1, 'chunks': 3, 'seconds': 0.04}
+{'status': 'ingested', 'document_id': 13, 'title': 'Library and ICT Services Guide', 'pages': 1, 'chunks': 3, 'seconds': 0.05}
+{'status': 'ingested', 'document_id': 14, 'title': 'Lecture Notes: C++ Arithmetic Operators', 'pages': 19, 'chunks': 25, 'seconds': 0.83}
+{'status': 'ingested', 'document_id': 15, 'title': 'Lecture Notes: Discrete Mathematics Lab Manual', 'pages': 8, 'chunks': 21, 'seconds': 0.27}
+TOTAL: 15 documents, 95 chunks, 95 embeddings

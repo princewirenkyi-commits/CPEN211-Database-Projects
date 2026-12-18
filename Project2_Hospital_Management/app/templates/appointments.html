@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Appointments</h1>
+<form class="card row" method="get">
+  <div><label>Day</label><input type="date" name="day" value="{{ day }}"></div>
+  <div style="flex:0 0 auto"><button>Show</button></div>
+  <div class="muted" style="flex:2 1 300px">{{ rows|length }} appointment(s){% if me.role == 'hospital_doctor' %} — only your own are visible{% endif %}.
+    To book, open a patient's page.</div>
+</form>
+{% set appts = rows %}
+{% include "_appt_table.html" %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Outstanding bills</h1>
+<form class="card row" method="get">
+  <div><label>Hospital number or last name</label><input name="q" value="{{ term }}" placeholder="e.g. HSP0000001"></div>
+  <div style="flex:0 0 auto"><button>Find</button></div>
+</form>
+<div class="tablewrap"><table>
+  <tr><th>Bill</th><th>Patient</th><th class="hide-sm">Date</th><th class="num hide-sm">Total</th><th class="num">Balance</th><th>Status</th></tr>
+  {% for b in rows %}
+  <tr><td><a href="{{ url_for('bill_detail', bid=b.bill_id) }}">#{{ b.bill_id }}</a></td>
+      <td>{{ b.patient }}<br><span class="muted">{{ b.hospital_number }}</span></td>
+      <td class="hide-sm">{{ b.bill_date }}</td><td class="num hide-sm">{{ '%.2f'|format(b.total_amount) }}</td>
+      <td class="num"><b>{{ '%.2f'|format(b.balance) }}</b></td><td><span class="pill {{ b.status.split()[0] }}">{{ b.status }}</span></td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No outstanding bills.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

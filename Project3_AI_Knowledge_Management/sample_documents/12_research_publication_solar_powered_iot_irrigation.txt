@@ -1,0 +1,18 @@
+RESEARCH PUBLICATION SUMMARY
+Title: A Low-Cost Solar-Powered IoT System for Smart Irrigation in Smallholder Farms
+Department of Computer Engineering / Department of Agricultural Engineering
+(Fictional research summary prepared for the CPEN 211 database project.)
+
+Abstract
+Smallholder farmers in Ghana depend largely on rain-fed agriculture, and dry-season irrigation is often done manually, wasting water and labour. This study presents the design and field evaluation of a low-cost smart irrigation system built around an ESP32 microcontroller, capacitive soil-moisture sensors, a DHT22 temperature and humidity sensor and a 12 V solar pumping unit. The controller opens the irrigation valve only when the soil moisture falls below a crop-specific threshold and no rain is forecast. Sensor readings are sent every ten minutes over LoRaWAN to a gateway and stored in a PostgreSQL time-series database, from which a mobile dashboard displays soil conditions and water usage.
+
+Method
+The system was installed on two tomato plots of 0.25 hectares each at an experimental farm for one dry season. One plot used the smart system and the control plot was irrigated manually on a fixed schedule.
+
+Results
+The smart-irrigated plot used 38 percent less water than the control plot while producing a 12 percent higher tomato yield. The solar unit supplied all the energy required, and the total hardware cost was below the equivalent of 450 US dollars. Data loss over LoRaWAN was under 2 percent.
+
+Conclusion
+Affordable sensor networks and open-source databases can significantly improve water efficiency for smallholder farmers. Future work will add machine-learning models to predict irrigation needs from weather forecasts.
+
+Keywords: Internet of Things, smart irrigation, solar energy, LoRaWAN, PostgreSQL, embedded systems.

@@ -1,0 +1,26 @@
+<div class="tablewrap"><table>
+  <tr><th>Time</th><th>Patient</th><th class="hide-sm">Doctor</th><th class="hide-sm">Reason</th><th>Status</th><th></th></tr>
+  {% for a in appts %}
+  <tr>
+    <td>{{ a.scheduled_at.strftime('%H:%M') }}</td>
+    <td><a href="{{ url_for('patient_detail', pid=a.patient_id) }}">{{ a.patient }}</a><br><span class="muted">{{ a.hospital_number }}</span></td>
+    <td class="hide-sm">{{ a.doctor }}</td>
+    <td class="hide-sm">{{ a.reason or '' }}</td>
+    <td><span class="pill {{ a.status }}">{{ a.status }}</span></td>
+    <td>
+      {% if a.status == 'Scheduled' %}
+        {% if me.role == 'hospital_doctor' %}
+          <a class="btn small" href="{{ url_for('consult', aid=a.appointment_id) }}">Consult</a>
+          <form class="inline" method="post" action="{{ url_for('appointment_status', aid=a.appointment_id) }}">
+            <input type="hidden" name="status" value="No-Show"><button class="small danger">No-show</button></form>
+        {% else %}
+          <form class="inline" method="post" action="{{ url_for('appointment_status', aid=a.appointment_id) }}">
+            <input type="hidden" name="status" value="Cancelled"><button class="small danger">Cancel</button></form>
+        {% endif %}
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No appointments.</td></tr>
+  {% endfor %}
+</table></div>

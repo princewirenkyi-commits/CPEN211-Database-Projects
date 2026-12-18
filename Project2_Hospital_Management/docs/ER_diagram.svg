@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1300" viewBox="0 0 1380 1300" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-size="22" font-weight="bold" fill="#1a1a1a">CPEN 211 Project 2: hospital_db ER Diagram</text>
+<text x="20" y="54" font-size="13" fill="#555">PRESCRIPTIONS (purple) resolves the many-to-many CONSULTATIONS-MEDICATIONS relationship</text>
+<line x1="340.0" y1="155.6" x2="540.0" y2="184.4" stroke="#34495e" stroke-width="1.6"/>
+<text x="360.2" y="173.6" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="519.8" y="174.4" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="411.9" y="160.0" width="56.2" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="440.0" y="173.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">employs</text>
+<line x1="690.0" y1="332.0" x2="690.0" y2="470.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="679.0" y="358.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="701.0" y="452.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="661.9" y="391.0" width="56.2" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="690.0" y="404.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">attends</text>
+<line x1="1040.0" y1="328.4" x2="817.4" y2="470.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="1015.5" y="334.9" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="841.8" y="471.5" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="907.2" y="389.2" width="43.0" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="928.7" y="402.2" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">books</text>
+<line x1="690.0" y1="632.0" x2="690.0" y2="760.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="679.0" y="658.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="701.0" y="742.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..1</text>
+<rect x="632.2" y="686.0" width="115.6" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="690.0" y="699.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">results in (1:1)</text>
+<line x1="540.0" y1="847.3" x2="340.0" y2="843.7" stroke="#34495e" stroke-width="1.6"/>
+<text x="518.2" y="839.9" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="361.8" y="859.1" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="415.2" y="835.5" width="49.6" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="440.0" y="848.5" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">orders</text>
+<line x1="190.0" y1="596.0" x2="190.0" y2="760.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="179.0" y="622.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="201.0" y="742.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="142.1" y="668.0" width="95.8" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="190.0" y="681.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">prescribed in</text>
+<line x1="840.0" y1="850.0" x2="1040.0" y2="850.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="862.0" y="865.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..1</text>
+<text x="1018.0" y="843.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..1</text>
+<rect x="885.5" y="840.0" width="109.0" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="940.0" y="853.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">billed as (1:1)</text>
+<line x1="1190.0" y1="386.0" x2="1190.0" y2="760.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="1179.0" y="412.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="1201.0" y="742.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="1171.8" y="563.0" width="36.4" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="1190.0" y="576.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">owes</text>
+<line x1="1049.8" y1="940.0" x2="816.2" y2="1090.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="1025.4" y="946.6" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="840.6" y="1091.4" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1..*</text>
+<rect x="891.7" y="1005.0" width="82.6" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="933.0" y="1018.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">itemised in</text>
+<line x1="1190.0" y1="940.0" x2="1190.0" y2="1090.0" stroke="#34495e" stroke-width="1.6"/>
+<text x="1179.0" y="966.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1</text>
+<text x="1201.0" y="1072.0" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">0..*</text>
+<rect x="1152.0" y="1005.0" width="76.0" height="18" rx="4" fill="#fdf6e3" stroke="#b9a66b" stroke-width="0.8"/>
+<text x="1190.0" y="1018.0" font-size="11.5" font-style="italic" fill="#5d4c1f" text-anchor="middle">settled by</text>
+<rect x="40" y="80" width="300" height="108" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M40,86 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="190.0" y="99" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">DEPARTMENTS</text>
+<text x="48" y="123" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="90" y="123" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">department_id</text>
+<text x="332" y="123" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="48" y="141" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="90" y="141" font-size="12" fill="#1a1a1a">department_name</text>
+<text x="332" y="141" font-size="11" fill="#777" text-anchor="end">varchar(80)</text>
+<text x="90" y="159" font-size="12" fill="#1a1a1a">location</text>
+<text x="332" y="159" font-size="11" fill="#777" text-anchor="end">varchar(80)</text>
+<text x="48" y="177" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="90" y="177" font-size="12" fill="#1a1a1a">phone_extension</text>
+<text x="332" y="177" font-size="11" fill="#777" text-anchor="end">varchar(10)</text>
+<rect x="540" y="80" width="300" height="252" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M540,86 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="690.0" y="99" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">DOCTORS</text>
+<text x="548" y="123" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="590" y="123" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">doctor_id</text>
+<text x="832" y="123" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="548" y="141" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="590" y="141" font-size="12" fill="#1a1a1a">staff_number</text>
+<text x="832" y="141" font-size="11" fill="#777" text-anchor="end">varchar(12)</text>
+<text x="590" y="159" font-size="12" fill="#1a1a1a">first_name</text>
+<text x="832" y="159" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="590" y="177" font-size="12" fill="#1a1a1a">last_name</text>
+<text x="832" y="177" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="590" y="195" font-size="12" fill="#1a1a1a">specialization</text>
+<text x="832" y="195" font-size="11" fill="#777" text-anchor="end">varchar(80)</text>
+<text x="548" y="213" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="590" y="213" font-size="12" fill="#1a1a1a">email</text>
+<text x="832" y="213" font-size="11" fill="#777" text-anchor="end">varchar(100)</text>
+<text x="590" y="231" font-size="12" fill="#1a1a1a">phone</text>
+<text x="832" y="231" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="590" y="249" font-size="12" fill="#1a1a1a">consultation_fee</text>
+<text x="832" y="249" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="590" y="267" font-size="12" fill="#1a1a1a">hire_date</text>
+<text x="832" y="267" font-size="11" fill="#777" text-anchor="end">date</text>
+<text x="590" y="285" font-size="12" fill="#1a1a1a">is_active</text>
+<text x="832" y="285" font-size="11" fill="#777" text-anchor="end">boolean</text>
+<text x="548" y="303" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="590" y="303" font-size="12" fill="#1a1a1a">db_username</text>
+<text x="832" y="303" font-size="11" fill="#777" text-anchor="end">varchar(63)</text>
+<text x="548" y="321" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="590" y="321" font-size="12" fill="#1a1a1a">department_id</text>
+<text x="832" y="321" font-size="11" fill="#777" text-anchor="end">int</text>
+<rect x="1040" y="80" width="300" height="306" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M1040,86 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="1190.0" y="99" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">PATIENTS</text>
+<text x="1048" y="123" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="1090" y="123" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">patient_id</text>
+<text x="1332" y="123" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="1048" y="141" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="1090" y="141" font-size="12" fill="#1a1a1a">hospital_number</text>
+<text x="1332" y="141" font-size="11" fill="#777" text-anchor="end">varchar(12)</text>
+<text x="1090" y="159" font-size="12" fill="#1a1a1a">first_name</text>
+<text x="1332" y="159" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="1090" y="177" font-size="12" fill="#1a1a1a">last_name</text>
+<text x="1332" y="177" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="1090" y="195" font-size="12" fill="#1a1a1a">gender</text>
+<text x="1332" y="195" font-size="11" fill="#777" text-anchor="end">char(1)</text>
+<text x="1090" y="213" font-size="12" fill="#1a1a1a">date_of_birth</text>
+<text x="1332" y="213" font-size="11" fill="#777" text-anchor="end">date</text>
+<text x="1090" y="231" font-size="12" fill="#1a1a1a">phone</text>
+<text x="1332" y="231" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="1048" y="249" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="1090" y="249" font-size="12" fill="#1a1a1a">email</text>
+<text x="1332" y="249" font-size="11" fill="#777" text-anchor="end">varchar(100)</text>
+<text x="1090" y="267" font-size="12" fill="#1a1a1a">address</text>
+<text x="1332" y="267" font-size="11" fill="#777" text-anchor="end">varchar(150)</text>
+<text x="1048" y="285" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="1090" y="285" font-size="12" fill="#1a1a1a">ghana_card_number</text>
+<text x="1332" y="285" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="1048" y="303" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="1090" y="303" font-size="12" fill="#1a1a1a">nhis_number</text>
+<text x="1332" y="303" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="1090" y="321" font-size="12" fill="#1a1a1a">blood_group</text>
+<text x="1332" y="321" font-size="11" fill="#777" text-anchor="end">varchar(3)</text>
+<text x="1090" y="339" font-size="12" fill="#1a1a1a">emergency_contact_name</text>
+<text x="1332" y="339" font-size="11" fill="#777" text-anchor="end">varchar(100)</text>
+<text x="1090" y="357" font-size="12" fill="#1a1a1a">emergency_contact_phone</text>
+<text x="1332" y="357" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="1090" y="375" font-size="12" fill="#1a1a1a">registered_at</text>
+<text x="1332" y="375" font-size="11" fill="#777" text-anchor="end">timestamp</text>
+<rect x="540" y="470" width="300" height="162" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M540,476 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="690.0" y="489" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">APPOINTMENTS</text>
+<text x="548" y="513" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="590" y="513" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">appointment_id</text>
+<text x="832" y="513" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="548" y="531" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="590" y="531" font-size="12" fill="#1a1a1a">patient_id</text>
+<text x="832" y="531" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="548" y="549" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="590" y="549" font-size="12" fill="#1a1a1a">doctor_id</text>
+<text x="832" y="549" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="590" y="567" font-size="12" fill="#1a1a1a">scheduled_at</text>
+<text x="832" y="567" font-size="11" fill="#777" text-anchor="end">timestamp</text>
+<text x="590" y="585" font-size="12" fill="#1a1a1a">reason</text>
+<text x="832" y="585" font-size="11" fill="#777" text-anchor="end">varchar(200)</text>
+<text x="590" y="603" font-size="12" fill="#1a1a1a">status</text>
+<text x="832" y="603" font-size="11" fill="#777" text-anchor="end">varchar(12)</text>
+<text x="590" y="621" font-size="12" fill="#1a1a1a">created_at</text>
+<text x="832" y="621" font-size="11" fill="#777" text-anchor="end">timestamp</text>
+<rect x="540" y="760" width="300" height="180" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M540,766 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="690.0" y="779" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">CONSULTATIONS</text>
+<text x="548" y="803" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="590" y="803" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">consultation_id</text>
+<text x="832" y="803" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="548" y="821" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="590" y="821" font-size="12" fill="#1a1a1a">appointment_id (unique)</text>
+<text x="832" y="821" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="590" y="839" font-size="12" fill="#1a1a1a">consultation_date</text>
+<text x="832" y="839" font-size="11" fill="#777" text-anchor="end">timestamp</text>
+<text x="590" y="857" font-size="12" fill="#1a1a1a">symptoms</text>
+<text x="832" y="857" font-size="11" fill="#777" text-anchor="end">text</text>
+<text x="590" y="875" font-size="12" fill="#1a1a1a">diagnosis</text>
+<text x="832" y="875" font-size="11" fill="#777" text-anchor="end">varchar(200)</text>
+<text x="590" y="893" font-size="12" fill="#1a1a1a">notes</text>
+<text x="832" y="893" font-size="11" fill="#777" text-anchor="end">text</text>
+<text x="590" y="911" font-size="12" fill="#1a1a1a">temperature_c</text>
+<text x="832" y="911" font-size="11" fill="#777" text-anchor="end">numeric(4,1)</text>
+<text x="590" y="929" font-size="12" fill="#1a1a1a">blood_pressure</text>
+<text x="832" y="929" font-size="11" fill="#777" text-anchor="end">varchar(7)</text>
+<rect x="40" y="760" width="300" height="162" rx="6" fill="#f7fbff" stroke="#7a4f9a" stroke-width="1.8"/>
+<path d="M40,766 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#7a4f9a"/>
+<text x="190.0" y="779" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">PRESCRIPTIONS</text>
+<text x="48" y="803" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="90" y="803" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">prescription_id</text>
+<text x="332" y="803" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="48" y="821" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="90" y="821" font-size="12" fill="#1a1a1a">consultation_id</text>
+<text x="332" y="821" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="48" y="839" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="90" y="839" font-size="12" fill="#1a1a1a">medication_id</text>
+<text x="332" y="839" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="90" y="857" font-size="12" fill="#1a1a1a">dosage</text>
+<text x="332" y="857" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="90" y="875" font-size="12" fill="#1a1a1a">frequency</text>
+<text x="332" y="875" font-size="11" fill="#777" text-anchor="end">varchar(50)</text>
+<text x="90" y="893" font-size="12" fill="#1a1a1a">duration_days</text>
+<text x="332" y="893" font-size="11" fill="#777" text-anchor="end">smallint</text>
+<text x="90" y="911" font-size="12" fill="#1a1a1a">quantity</text>
+<text x="332" y="911" font-size="11" fill="#777" text-anchor="end">smallint</text>
+<rect x="40" y="470" width="300" height="126" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M40,476 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="190.0" y="489" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">MEDICATIONS</text>
+<text x="48" y="513" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="90" y="513" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">medication_id</text>
+<text x="332" y="513" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="90" y="531" font-size="12" fill="#1a1a1a">medication_name</text>
+<text x="332" y="531" font-size="11" fill="#777" text-anchor="end">varchar(80)</text>
+<text x="90" y="549" font-size="12" fill="#1a1a1a">dosage_form</text>
+<text x="332" y="549" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="90" y="567" font-size="12" fill="#1a1a1a">strength</text>
+<text x="332" y="567" font-size="11" fill="#777" text-anchor="end">varchar(20)</text>
+<text x="90" y="585" font-size="12" fill="#1a1a1a">unit_price</text>
+<text x="332" y="585" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<rect x="1040" y="760" width="300" height="180" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M1040,766 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="1190.0" y="779" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">BILLS</text>
+<text x="1048" y="803" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="1090" y="803" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">bill_id</text>
+<text x="1332" y="803" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="1048" y="821" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="1090" y="821" font-size="12" fill="#1a1a1a">patient_id</text>
+<text x="1332" y="821" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="1048" y="839" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="1090" y="839" font-size="12" fill="#1a1a1a">consultation_id (unique)</text>
+<text x="1332" y="839" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="1090" y="857" font-size="12" fill="#1a1a1a">bill_date</text>
+<text x="1332" y="857" font-size="11" fill="#777" text-anchor="end">date</text>
+<text x="1090" y="875" font-size="12" fill="#1a1a1a">total_amount</text>
+<text x="1332" y="875" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="1090" y="893" font-size="12" fill="#1a1a1a">amount_paid</text>
+<text x="1332" y="893" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="1090" y="911" font-size="12" fill="#1a1a1a">balance (generated)</text>
+<text x="1332" y="911" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="1090" y="929" font-size="12" fill="#1a1a1a">status (generated)</text>
+<text x="1332" y="929" font-size="11" fill="#777" text-anchor="end">varchar(15)</text>
+<rect x="540" y="1090" width="300" height="162" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M540,1096 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="690.0" y="1109" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">BILL_ITEMS</text>
+<text x="548" y="1133" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="590" y="1133" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">bill_item_id</text>
+<text x="832" y="1133" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="548" y="1151" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="590" y="1151" font-size="12" fill="#1a1a1a">bill_id</text>
+<text x="832" y="1151" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="590" y="1169" font-size="12" fill="#1a1a1a">item_type</text>
+<text x="832" y="1169" font-size="11" fill="#777" text-anchor="end">varchar(15)</text>
+<text x="590" y="1187" font-size="12" fill="#1a1a1a">description</text>
+<text x="832" y="1187" font-size="11" fill="#777" text-anchor="end">varchar(150)</text>
+<text x="590" y="1205" font-size="12" fill="#1a1a1a">quantity</text>
+<text x="832" y="1205" font-size="11" fill="#777" text-anchor="end">smallint</text>
+<text x="590" y="1223" font-size="12" fill="#1a1a1a">unit_price</text>
+<text x="832" y="1223" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="590" y="1241" font-size="12" fill="#1a1a1a">line_total (generated)</text>
+<text x="832" y="1241" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<rect x="1040" y="1090" width="300" height="162" rx="6" fill="#f7fbff" stroke="#2c5f8a" stroke-width="1.8"/>
+<path d="M1040,1096 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v22 h-300 z" fill="#2c5f8a"/>
+<text x="1190.0" y="1109" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">PAYMENTS</text>
+<text x="1048" y="1133" font-size="10.5" font-weight="bold" fill="#b8860b">PK</text>
+<text x="1090" y="1133" font-size="12" fill="#1a1a1a" font-weight="bold" text-decoration="underline">payment_id</text>
+<text x="1332" y="1133" font-size="11" fill="#777" text-anchor="end">serial</text>
+<text x="1048" y="1151" font-size="10.5" font-weight="bold" fill="#2e7d32">FK</text>
+<text x="1090" y="1151" font-size="12" fill="#1a1a1a">bill_id</text>
+<text x="1332" y="1151" font-size="11" fill="#777" text-anchor="end">int</text>
+<text x="1090" y="1169" font-size="12" fill="#1a1a1a">amount</text>
+<text x="1332" y="1169" font-size="11" fill="#777" text-anchor="end">numeric(10,2)</text>
+<text x="1090" y="1187" font-size="12" fill="#1a1a1a">payment_method</text>
+<text x="1332" y="1187" font-size="11" fill="#777" text-anchor="end">varchar(15)</text>
+<text x="1048" y="1205" font-size="10.5" font-weight="bold" fill="#6a1b9a">UK</text>
+<text x="1090" y="1205" font-size="12" fill="#1a1a1a">payment_reference</text>
+<text x="1332" y="1205" font-size="11" fill="#777" text-anchor="end">varchar(40)</text>
+<text x="1090" y="1223" font-size="12" fill="#1a1a1a">paid_at</text>
+<text x="1332" y="1223" font-size="11" fill="#777" text-anchor="end">timestamp</text>
+<text x="1090" y="1241" font-size="12" fill="#1a1a1a">received_by</text>
+<text x="1332" y="1241" font-size="11" fill="#777" text-anchor="end">varchar(63)</text>
+<text x="20" y="1270" font-size="12" fill="#333">Legend: <tspan fill="#b8860b" font-weight="bold">PK</tspan> primary key · <tspan fill="#2e7d32" font-weight="bold">FK</tspan> foreign key · <tspan fill="#6a1b9a" font-weight="bold">UK</tspan> unique · <tspan fill="#c0392b" font-weight="bold">1, 0..1, 0..*, 1..*</tspan> cardinality at that end · dashed line = lookup / non-identifying</text>
+</svg>
